@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <title>Just For You ❤️</title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        body {
+
+            overflow: hidden;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #160914,
+                    #3d152b,
+                    #762c50,
+                    #c85c7e
+                );
+
+        }
+
+
+        /* =====================================================
+           ANIMATED BACKGROUND
+        ===================================================== */
+
+        .background {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+        }
+
+
+        .glow {
+
+            position: absolute;
+
+            width: 430px;
+
+            height: 430px;
+
+            border-radius: 50%;
+
+            filter: blur(110px);
+
+            opacity: .35;
+
+        }
+
+
+        .glow-one {
+
+            top: -180px;
+
+            left: -170px;
+
+            background: #ff82aa;
+
+            animation:
+                moveGlowOne
+                10s
+                infinite
+                alternate
+                ease-in-out;
+
+        }
+
+
+        .glow-two {
+
+            right: -180px;
+
+            bottom: -180px;
+
+            background: #ffb5cb;
+
+            animation:
+                moveGlowTwo
+                12s
+                infinite
+                alternate
+                ease-in-out;
+
+        }
+
+
+        @keyframes moveGlowOne {
+
+            from {
+                transform:
+                    translate(0,0)
+                    scale(1);
+            }
+
+            to {
+                transform:
+                    translate(180px,150px)
+                    scale(1.25);
+            }
+
+        }
+
+
+        @keyframes moveGlowTwo {
+
+            from {
+                transform:
+                    translate(0,0)
+                    scale(1);
+            }
+
+            to {
+                transform:
+                    translate(-170px,-140px)
+                    scale(1.2);
+            }
+
+        }
+
+
+        /* =====================================================
+           FLOATING HEARTS
+        ===================================================== */
+
+        .heart {
+
+            position: absolute;
+
+            bottom: -70px;
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .55
+                );
+
+            animation:
+                floatingHeart
+                linear
+                infinite;
+
+        }
+
+
+        .heart:nth-child(1) {
+
+            left: 5%;
+
+            font-size: 22px;
+
+            animation-duration: 10s;
+
+        }
+
+
+        .heart:nth-child(2) {
+
+            left: 18%;
+
+            font-size: 18px;
+
+            animation-duration: 13s;
+
+            animation-delay: 2s;
+
+        }
+
+
+        .heart:nth-child(3) {
+
+            left: 32%;
+
+            font-size: 25px;
+
+            animation-duration: 11s;
+
+            animation-delay: 4s;
+
+        }
+
+
+        .heart:nth-child(4) {
+
+            left: 48%;
+
+            font-size: 20px;
+
+            animation-duration: 14s;
+
+            animation-delay: 1s;
+
+        }
+
+
+        .heart:nth-child(5) {
+
+            left: 65%;
+
+            font-size: 24px;
+
+            animation-duration: 12s;
+
+            animation-delay: 3s;
+
+        }
+
+
+        .heart:nth-child(6) {
+
+            left: 80%;
+
+            font-size: 19px;
+
+            animation-duration: 15s;
+
+            animation-delay: 5s;
+
+        }
+
+
+        .heart:nth-child(7) {
+
+            left: 93%;
+
+            font-size: 23px;
+
+            animation-duration: 11s;
+
+            animation-delay: 2s;
+
+        }
+
+
+        @keyframes floatingHeart {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(.6);
+
+                opacity: 0;
+
+            }
+
+            15% {
+
+                opacity: .55;
+
+            }
+
+            100% {
+
+                transform:
+                    translateY(-120vh)
+                    rotate(30deg)
+                    scale(1.2);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MAIN CARD
+        ===================================================== */
+
+        .card {
+
+            position: relative;
+
+            z-index: 5;
+
+            width:
+                min(
+                    620px,
+                    92vw
+                );
+
+            min-height: 570px;
+
+            padding:
+                45px 30px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            border-radius: 38px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .94
+                );
+
+            backdrop-filter:
+                blur(20px);
+
+            -webkit-backdrop-filter:
+                blur(20px);
+
+            box-shadow:
+                0 30px 90px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    .35
+                );
+
+            animation:
+                cardAppear
+                1s
+                ease;
+
+        }
+
+
+        @keyframes cardAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px)
+                    scale(.95);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           LABEL
+        ===================================================== */
+
+        .label {
+
+            color: #b83d68;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        /* =====================================================
+           HEART
+        ===================================================== */
+
+        .big-heart {
+
+            font-size: 58px;
+
+            margin-bottom: 15px;
+
+            animation:
+                heartbeat
+                1.5s
+                infinite
+                ease-in-out;
+
+        }
+
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+
+                transform:
+                    scale(1);
+
+            }
+
+            50% {
+
+                transform:
+                    scale(1.18);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           HEADING
+        ===================================================== */
+
+        h1 {
+
+            color: #7d2549;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size:
+                clamp(
+                    38px,
+                    8vw,
+                    60px
+                );
+
+            line-height: 1.1;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+        ===================================================== */
+
+        .description {
+
+            max-width: 500px;
+
+            color: #765866;
+
+            font-size: 16px;
+
+            line-height: 1.75;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* =====================================================
+           INPUT
+        ===================================================== */
+
+        .input-wrapper {
+
+            width:
+                min(
+                    400px,
+                    90%
+                );
+
+        }
+
+
+        #nameInput {
+
+            width: 100%;
+
+            height: 58px;
+
+            padding:
+                0 22px;
+
+            border:
+                2px solid
+                #e3b9c9;
+
+            border-radius: 30px;
+
+            outline: none;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .9
+                );
+
+            color: #68243f;
+
+            text-align: center;
+
+            font-size: 16px;
+
+            transition:
+                .3s ease;
+
+        }
+
+
+        #nameInput:focus {
+
+            border-color:
+                #c55279;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(
+                    197,
+                    82,
+                    121,
+                    .12
+                );
+
+        }
+
+
+        #nameInput::placeholder {
+
+            color: #aa8997;
+
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        #errorMessage {
+
+            min-height: 25px;
+
+            margin-top: 9px;
+
+            color: #d33e5a;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =====================================================
+           SHAKE
+        ===================================================== */
+
+        .shake {
+
+            animation:
+                shake
+                .45s
+                ease;
+
+        }
+
+
+        @keyframes shake {
+
+            0%,
+            100% {
+
+                transform:
+                    translateX(0);
+
+            }
+
+            20% {
+
+                transform:
+                    translateX(-8px);
+
+            }
+
+            40% {
+
+                transform:
+                    translateX(8px);
+
+            }
+
+            60% {
+
+                transform:
+                    translateX(-6px);
+
+            }
+
+            80% {
+
+                transform:
+                    translateX(6px);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        #nextBtn {
+
+            width:
+                min(
+                    400px,
+                    90%
+                );
+
+            height: 56px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #b93463,
+                    #e06c91
+                );
+
+            box-shadow:
+                0 12px 30px
+                rgba(
+                    174,
+                    52,
+                    96,
+                    .30
+                );
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+
+        }
+
+
+        #nextBtn:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 16px 35px
+                rgba(
+                    174,
+                    52,
+                    96,
+                    .40
+                );
+
+        }
+
+
+        #nextBtn:active {
+
+            transform:
+                scale(.97);
+
+        }
+
+
+        #nextBtn:disabled {
+
+            cursor:
+                not-allowed;
+
+            opacity: .75;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            margin-top: 20px;
+
+            color: #9b7b89;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width:600px) {
+
+            .card {
+
+                width: 94vw;
+
+                min-height: 530px;
+
+                padding:
+                    35px 20px;
+
+                border-radius: 30px;
+
+            }
+
+
+            .big-heart {
+
+                font-size: 48px;
+
+            }
+
+
+            .description {
+
+                font-size: 14px;
+
+                line-height: 1.65;
+
+            }
+
+
+            #nameInput {
+
+                height: 54px;
+
+            }
+
+
+            #nextBtn {
+
+                height: 54px;
+
+            }
+
+        }
+
+
+        @media(max-height:650px) {
+
+            .card {
+
+                min-height: 90vh;
+
+                padding:
+                    25px 20px;
+
+            }
+
+
+            .big-heart {
+
+                font-size: 42px;
+
+                margin-bottom: 8px;
+
+            }
+
+
+            .description {
+
+                margin-bottom: 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         ANIMATED BACKGROUND
+    ===================================================== -->
+
+    <div class="background">
+
+        <div class="glow glow-one"></div>
+
+        <div class="glow glow-two"></div>
+
+
+        <div class="heart">♡</div>
+
+        <div class="heart">♥</div>
+
+        <div class="heart">♡</div>
+
+        <div class="heart">💕</div>
+
+        <div class="heart">♡</div>
+
+        <div class="heart">💗</div>
+
+        <div class="heart">♥</div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN CARD
+    ===================================================== -->
+
+    <main class="card">
+
+
+        <div class="label">
+
+            A LITTLE SURPRISE FOR YOU
+
+        </div>
+
+
+        <div class="big-heart">
+
+            ❤️
+
+        </div>
+
+
+        <h1>
+
+            Hello, Beautiful
+
+        </h1>
+
+
+        <p class="description">
+
+            Before we continue...
+
+            I just need to know one little thing. 🥺
+
+            <br><br>
+
+            Enter your name below.
+
+        </p>
+
+
+
+        <!-- NAME -->
+
+        <div class="input-wrapper">
+
+            <input
+                type="text"
+                id="nameInput"
+                placeholder="Enter your name..."
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+        </div>
+
+
+        <p id="errorMessage"></p>
+
+
+
+        <!-- BUTTON -->
+
+        <button id="nextBtn">
+
+            Continue ❤️
+
+        </button>
+
+
+        <p class="footer">
+
+            Some surprises are better discovered slowly... ✨
+
+        </p>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         MUSIC
+         
+         Keep love-song.mp3 in same folder.
+    ===================================================== -->
+
+    <audio
+        id="siteMusic"
+        loop
+        preload="auto">
+
+        <source
+            src="love-song.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+
+        /* =================================================
+           ELEMENTS
+        ================================================= */
+
+        const nameInput =
+            document.getElementById(
+                "nameInput"
+            );
+
+
+        const nextBtn =
+            document.getElementById(
+                "nextBtn"
+            );
+
+
+        const errorMessage =
+            document.getElementById(
+                "errorMessage"
+            );
+
+
+        const siteMusic =
+            document.getElementById(
+                "siteMusic"
+            );
+
+
+
+        /* =================================================
+           ALLOWED NAMES
+
+           All uppercase/lowercase
+           combinations will work.
+        ================================================= */
+
+        const allowedNames = [
+
+            "bhumika",
+
+            "bhumika bajaj"
+
+        ];
+
+
+
+        /* =================================================
+           CONTINUE FUNCTION
+        ================================================= */
+
+        function continueToNextPage() {
+
+
+            const enteredName =
+                nameInput.value
+                    .trim()
+                    .toLowerCase();
+
+
+
+            /* =============================================
+               EMPTY NAME
+            ============================================= */
+
+            if (
+                enteredName === ""
+            ) {
+
+                errorMessage.textContent =
+                    "Please enter your name ❤️";
+
+
+                nameInput.classList.remove(
+                    "shake"
+                );
+
+
+                void nameInput.offsetWidth;
+
+
+                nameInput.classList.add(
+                    "shake"
+                );
+
+
+                nameInput.focus();
+
+
+                return;
+
+            }
+
+
+
+            /* =============================================
+               VALID NAME
+            ============================================= */
+
+            if (
+                allowedNames.includes(
+                    enteredName
+                )
+            ) {
+
+
+                errorMessage.textContent =
+                    "Welcome, Bhumika ❤️";
+
+
+                /*
+                   Try to start music after
+                   user interaction.
+                */
+
+                siteMusic.volume =
+                    0.45;
+
+
+                siteMusic.play()
+                    .catch(
+                        function() {
+
+                            /*
+                               Browser may block
+                               audio. That's okay.
+                               The next page still opens.
+                            */
+
+                        }
+                    );
+
+
+
+                /*
+                   Prevent double click.
+                */
+
+                nextBtn.disabled =
+                    true;
+
+
+                nextBtn.textContent =
+                    "Opening... ❤️";
+
+
+
+                /*
+                   IMPORTANT:
+
+                   index → like.html
+                */
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            "like.html";
+
+                    },
+                    500
+                );
+
+
+            }
+
+            else {
+
+
+                /* =========================================
+                   WRONG NAME
+                ========================================= */
+
+                errorMessage.textContent =
+                    "Sorry, you're not allowed here 😌❤️";
+
+
+                nameInput.classList.remove(
+                    "shake"
+                );
+
+
+                void nameInput.offsetWidth;
+
+
+                nameInput.classList.add(
+                    "shake"
+                );
+
+
+                nameInput.select();
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           BUTTON CLICK
+        ================================================= */
+
+        nextBtn.addEventListener(
+            "click",
+            continueToNextPage
+        );
+
+
+
+        /* =================================================
+           ENTER KEY
+        ================================================= */
+
+        nameInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    event.preventDefault();
+
+                    continueToNextPage();
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+<title>What Kind of Date? ❤️</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    margin:0;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd6e7,
+            #fff7fb,
+            #ffc8dc
+        );
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:0;
+}
+
+
+.glow{
+
+    position:absolute;
+
+    width:430px;
+    height:430px;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    opacity:.45;
+}
+
+
+.glow.one{
+
+    background:#ff6298;
+
+    left:-180px;
+    top:-170px;
+
+    animation:
+        glow1
+        9s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+
+.glow.two{
+
+    background:#ffb6d0;
+
+    right:-180px;
+    bottom:-170px;
+
+    animation:
+        glow2
+        11s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+
+@keyframes glow1{
+
+    to{
+
+        transform:
+            translate(
+                180px,
+                150px
+            )
+            scale(1.2);
+
+    }
+
+}
+
+
+@keyframes glow2{
+
+    to{
+
+        transform:
+            translate(
+                -180px,
+                -150px
+            )
+            scale(1.2);
+
+    }
+
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.hearts{
+
+    position:absolute;
+
+    inset:0;
+}
+
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-60px;
+
+    font-size:20px;
+
+    opacity:.3;
+
+    animation:
+        heartFloat
+        linear
+        infinite;
+}
+
+
+.hearts span:nth-child(1){
+    left:8%;
+    animation-duration:10s;
+}
+
+.hearts span:nth-child(2){
+    left:22%;
+    animation-duration:13s;
+    animation-delay:2s;
+}
+
+.hearts span:nth-child(3){
+    left:38%;
+    animation-duration:11s;
+    animation-delay:4s;
+}
+
+.hearts span:nth-child(4){
+    left:54%;
+    animation-duration:14s;
+    animation-delay:1s;
+}
+
+.hearts span:nth-child(5){
+    left:70%;
+    animation-duration:12s;
+    animation-delay:3s;
+}
+
+.hearts span:nth-child(6){
+    left:86%;
+    animation-duration:15s;
+    animation-delay:5s;
+}
+
+
+@keyframes heartFloat{
+
+    0%{
+
+        transform:
+            translateY(0)
+            scale(.7);
+
+        opacity:0;
+    }
+
+    15%{
+
+        opacity:.3;
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-50vh)
+            translateX(25px)
+            rotate(15deg)
+            scale(1);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-120vh)
+            translateX(-20px)
+            rotate(-20deg)
+            scale(1.1);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+    position:relative;
+
+    z-index:10;
+
+    width:
+        min(
+            720px,
+            94vw
+        );
+
+    height:
+        min(
+            700px,
+            90vh
+        );
+
+    padding:
+        45px 30px;
+
+    border-radius:40px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .90
+        );
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 30px 90px
+        rgba(
+            150,
+            30,
+            80,
+            .20
+        );
+
+    text-align:center;
+
+    overflow:hidden;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+.label{
+
+    color:#d52d68;
+
+    font-size:11px;
+
+    font-weight:800;
+
+    letter-spacing:4px;
+
+}
+
+
+h1{
+
+    margin:
+        12px 0;
+
+    font-family:
+        Georgia,
+        serif;
+
+    color:#a82057;
+
+    font-size:
+        clamp(
+            40px,
+            7vw,
+            62px
+        );
+
+}
+
+
+.intro{
+
+    margin:
+        0 auto;
+
+    max-width:580px;
+
+    color:#765564;
+
+    line-height:1.7;
+
+    font-size:17px;
+}
+
+
+/* =====================================================
+   PERFECTLY CENTERED OPTION AREA
+===================================================== */
+
+.options{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:65px;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        min(
+            520px,
+            82%
+        );
+
+    height:245px;
+
+}
+
+
+/* =====================================================
+   BUTTON BASE
+===================================================== */
+
+.date-btn{
+
+    position:absolute;
+
+    width:200px;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:50px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+
+.date-btn:hover{
+
+    transform:
+        scale(1.05);
+
+}
+
+
+/* =====================================================
+   FIXED BUTTON POSITIONS
+===================================================== */
+
+
+/*
+   TOP LEFT
+*/
+
+#coffee{
+
+    left:0;
+
+    top:0;
+
+    background:#fff0e8;
+
+    color:#8a4b2b;
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            130,
+            75,
+            40,
+            .15
+        );
+
+}
+
+
+/*
+   TOP RIGHT
+*/
+
+#canteen{
+
+    left:100%;
+
+    top:0;
+
+    transform:
+        translateX(-100%);
+
+    background:#eeeeee;
+
+    color:#555;
+
+    z-index:20;
+
+    transition:
+
+        left 1.5s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        ),
+
+        top 1.5s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        );
+
+    touch-action:none;
+
+}
+
+
+/*
+   BOTTOM LEFT
+*/
+
+#movie{
+
+    left:0;
+
+    bottom:0;
+
+    background:#eee9ff;
+
+    color:#66509a;
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            100,
+            75,
+            150,
+            .15
+        );
+
+}
+
+
+/*
+   BOTTOM RIGHT
+*/
+
+#lunch{
+
+    right:0;
+
+    bottom:0;
+
+    background:#fff0c9;
+
+    color:#8a6420;
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            130,
+            95,
+            30,
+            .15
+        );
+
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message{
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    bottom:-42px;
+
+    color:#b52d63;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    .card{
+
+        width:94vw;
+
+        height:88vh;
+
+        padding:
+            35px 15px;
+
+    }
+
+
+    .intro{
+
+        font-size:15px;
+
+    }
+
+
+    .options{
+
+        width:310px;
+
+        max-width:90%;
+
+        height:235px;
+
+        bottom:65px;
+
+    }
+
+
+    .date-btn{
+
+        width:135px;
+
+        height:52px;
+
+        font-size:13px;
+
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL PHONE
+===================================================== */
+
+@media(max-width:380px){
+
+    .options{
+
+        width:285px;
+
+    }
+
+
+    .date-btn{
+
+        width:125px;
+
+        height:48px;
+
+        font-size:12px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     BACKGROUND
+========================= -->
+
+<div class="background">
+
+    <div class="glow one"></div>
+
+    <div class="glow two"></div>
+
+    <div class="hearts">
+
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>💕</span>
+        <span>♡</span>
+        <span>💗</span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CARD
+========================= -->
+
+<div class="card">
+
+
+    <div class="label">
+
+        ONE MORE THING ❤️
+
+    </div>
+
+
+    <h1>
+
+        What kind of date?
+
+    </h1>
+
+
+    <p class="intro">
+
+        Agar hum dono ek din saath bahar nikle...
+
+        <br>
+
+        toh aap kya choose karogi? 🥺❤️
+
+    </p>
+
+
+    <!-- =========================
+         OPTIONS
+    ========================== -->
+
+    <div class="options">
+
+
+        <button
+            class="date-btn"
+            id="coffee">
+
+            ☕ Coffee
+
+        </button>
+
+
+        <button
+            class="date-btn"
+            id="canteen">
+
+            🍽️ College Canteen
+
+        </button>
+
+
+        <button
+            class="date-btn"
+            id="movie">
+
+            🎬 Movie
+
+        </button>
+
+
+        <button
+            class="date-btn"
+            id="lunch">
+
+            🍝 Lunch
+
+        </button>
+
+
+        <div id="message">
+
+            Choose one... 👀❤️
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const options =
+    document.querySelector(
+        ".options"
+    );
+
+const canteen =
+    document.getElementById(
+        "canteen"
+    );
+
+const coffee =
+    document.getElementById(
+        "coffee"
+    );
+
+const movie =
+    document.getElementById(
+        "movie"
+    );
+
+const lunch =
+    document.getElementById(
+        "lunch"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+let previousX = null;
+let previousY = null;
+
+
+/* =====================================================
+   MOVE CANTEEN
+===================================================== */
+
+function moveCanteen(){
+
+    const areaWidth =
+        options.clientWidth;
+
+    const areaHeight =
+        options.clientHeight;
+
+
+    const buttonWidth =
+        canteen.offsetWidth;
+
+    const buttonHeight =
+        canteen.offsetHeight;
+
+
+    const safe = 8;
+
+
+    /*
+       Keep the entire button
+       inside the options area.
+    */
+
+    const minX =
+        buttonWidth / 2 +
+        safe;
+
+
+    const maxX =
+        areaWidth -
+        buttonWidth / 2 -
+        safe;
+
+
+    const minY =
+        buttonHeight / 2 +
+        safe;
+
+
+    const maxY =
+        areaHeight -
+        buttonHeight / 2 -
+        safe;
+
+
+    let x;
+    let y;
+
+    let distance;
+
+    let attempts = 0;
+
+
+    do{
+
+        x =
+            minX +
+            Math.random() *
+            (
+                maxX -
+                minX
+            );
+
+
+        y =
+            minY +
+            Math.random() *
+            (
+                maxY -
+                minY
+            );
+
+
+        if(
+            previousX !== null
+        ){
+
+            distance =
+                Math.sqrt(
+
+                    Math.pow(
+                        x -
+                        previousX,
+                        2
+                    )
+
+                    +
+
+                    Math.pow(
+                        y -
+                        previousY,
+                        2
+                    )
+
+                );
+
+        }
+        else{
+
+            distance=9999;
+
+        }
+
+
+        attempts++;
+
+
+    }
+
+    while(
+
+        distance < 110 &&
+        attempts < 100
+
+    );
+
+
+    /*
+       Final safety clamp.
+    */
+
+    x =
+        Math.max(
+            minX,
+            Math.min(
+                x,
+                maxX
+            )
+        );
+
+
+    y =
+        Math.max(
+            minY,
+            Math.min(
+                y,
+                maxY
+            )
+        );
+
+
+    previousX=x;
+    previousY=y;
+
+
+    canteen.style.left =
+        x + "px";
+
+
+    canteen.style.top =
+        y + "px";
+
+
+    canteen.style.transform =
+        "translate(-50%, -50%)";
+
+
+    message.textContent =
+        "College canteen is running away 😂❤️";
+
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+canteen.addEventListener(
+    "mouseenter",
+    moveCanteen
+);
+
+
+/* =========================
+   MOBILE
+========================= */
+
+canteen.addEventListener(
+    "touchstart",
+    function(event){
+
+        event.preventDefault();
+
+        moveCanteen();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+coffee.addEventListener(
+    "click",
+    function(){
+
+        window.location.href =
+            "coffee.html";
+
+    }
+);
+
+
+movie.addEventListener(
+    "click",
+    function(){
+
+        window.location.href =
+            "movie.html";
+
+    }
+);
+
+
+lunch.addEventListener(
+    "click",
+    function(){
+
+        window.location.href =
+            "lunch.html";
+
+    }
+);
+
+
+/* =====================================================
+   RESIZE SAFETY
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    function(){
+
+        if(
+            previousX === null
+        ){
+
+            return;
+
+        }
+
+
+        const width =
+            options.clientWidth;
+
+        const height =
+            options.clientHeight;
+
+
+        const buttonWidth =
+            canteen.offsetWidth;
+
+        const buttonHeight =
+            canteen.offsetHeight;
+
+
+        const safe=8;
+
+
+        const minX =
+            buttonWidth/2+
+            safe;
+
+        const maxX =
+            width-
+            buttonWidth/2-
+            safe;
+
+
+        const minY =
+            buttonHeight/2+
+            safe;
+
+        const maxY =
+            height-
+            buttonHeight/2-
+            safe;
+
+
+        previousX =
+            Math.max(
+                minX,
+                Math.min(
+                    previousX,
+                    maxX
+                )
+            );
+
+
+        previousY =
+            Math.max(
+                minY,
+                Math.min(
+                    previousY,
+                    maxY
+                )
+            );
+
+
+        canteen.style.left =
+            previousX+"px";
+
+
+        canteen.style.top =
+            previousY+"px";
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0">
+
+<title>A Little Something ❤️</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html,body{
+    margin:0;
+    width:100%;
+    min-height:100%;
+}
+
+body{
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    color:#63394b;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffd9e8,
+        #fff7fb,
+        #ffc8dc
+    );
+
+    overflow-x:hidden;
+}
+
+
+/* =========================
+   ANIMATED BACKGROUND
+========================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+
+.background::before,
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    opacity:.45;
+
+}
+
+
+.background::before{
+
+    background:#ff6c9f;
+
+    left:-170px;
+    top:-150px;
+
+    animation:
+    moveGlow1
+    9s
+    infinite
+    alternate
+    ease-in-out;
+}
+
+
+.background::after{
+
+    background:#ffb4ce;
+
+    right:-170px;
+    bottom:-150px;
+
+    animation:
+    moveGlow2
+    11s
+    infinite
+    alternate
+    ease-in-out;
+}
+
+
+@keyframes moveGlow1{
+
+    to{
+
+        transform:
+        translate(180px,150px)
+        scale(1.2);
+
+    }
+
+}
+
+
+@keyframes moveGlow2{
+
+    to{
+
+        transform:
+        translate(-180px,-140px)
+        scale(1.2);
+
+    }
+
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+
+    width:
+    min(
+        900px,
+        94%
+    );
+
+    margin:
+    40px auto;
+
+    padding:
+    45px 25px;
+
+    text-align:center;
+
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.eyebrow{
+
+    color:#d52e6b;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    letter-spacing:4px;
+
+}
+
+
+h1{
+
+    margin:
+    12px 0;
+
+    font-family:
+    Georgia,
+    serif;
+
+    font-size:
+    clamp(
+        40px,
+        7vw,
+        70px
+    );
+
+    color:#a82057;
+
+}
+
+
+.intro{
+
+    max-width:650px;
+
+    margin:
+    0 auto 35px;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:#765564;
+
+}
+
+
+/* =========================
+   PHOTO GALLERY
+========================= */
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        2,
+        1fr
+    );
+
+    gap:20px;
+
+    max-width:750px;
+
+    margin:
+    0 auto 45px;
+
+}
+
+
+.photo{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    background:white;
+
+    padding:8px;
+
+    box-shadow:
+    0 18px 45px
+    rgba(
+        160,
+        40,
+        90,
+        .16
+    );
+
+    animation:
+    floatingPhoto
+    5s
+    ease-in-out
+    infinite
+    alternate;
+
+}
+
+
+.photo:nth-child(2){
+
+    animation-delay:
+    .8s;
+
+}
+
+
+.photo:nth-child(3){
+
+    animation-delay:
+    1.5s;
+
+}
+
+
+.photo:nth-child(4){
+
+    animation-delay:
+    2.2s;
+
+}
+
+
+.photo img{
+
+    width:100%;
+
+    height:280px;
+
+    object-fit:cover;
+
+    display:block;
+
+    border-radius:19px;
+
+    transition:
+    transform .7s ease;
+
+}
+
+
+.photo:hover img{
+
+    transform:
+    scale(1.06);
+
+}
+
+
+@keyframes floatingPhoto{
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(-1deg);
+
+    }
+
+    to{
+
+        transform:
+        translateY(-10px)
+        rotate(1deg);
+
+    }
+
+}
+
+
+/* =========================
+   LOVE NOTE
+========================= */
+
+.note{
+
+    max-width:700px;
+
+    margin:
+    0 auto 45px;
+
+    padding:
+    35px 30px;
+
+    border-radius:30px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        .82
+    );
+
+    backdrop-filter:
+    blur(15px);
+
+    box-shadow:
+    0 20px 60px
+    rgba(
+        150,
+        30,
+        80,
+        .14
+    );
+
+}
+
+
+.note h2{
+
+    margin-top:0;
+
+    font-family:
+    Georgia,
+    serif;
+
+    color:#b32660;
+
+}
+
+
+.note p{
+
+    line-height:1.9;
+
+    font-size:17px;
+
+}
+
+
+.shayari{
+
+    margin-top:25px;
+
+    font-family:
+    Georgia,
+    serif;
+
+    font-style:italic;
+
+    color:#a52a5b;
+
+    line-height:2;
+
+}
+
+
+/* =========================
+   DATE QUESTION
+========================= */
+
+.question{
+
+    margin-top:35px;
+
+}
+
+
+.question h2{
+
+    font-family:
+    Georgia,
+    serif;
+
+    color:#a82057;
+
+    font-size:
+    clamp(
+        27px,
+        5vw,
+        42px
+    );
+
+}
+
+
+.question p{
+
+    color:#765564;
+
+}
+
+
+/* =========================
+   BUTTON AREA
+========================= */
+
+.button-area{
+
+    position:relative;
+
+    width:100%;
+
+    height:190px;
+
+    margin-top:20px;
+
+}
+
+
+/* =========================
+   YES BUTTON
+========================= */
+
+#yesDate{
+
+    position:absolute;
+
+    left:44%;
+
+    top:50%;
+
+    transform:
+    translate(-100%,-50%);
+
+    border:none;
+
+    padding:
+    15px 30px;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d82,
+        #d92562
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 12px 28px
+    rgba(
+        210,
+        35,
+        95,
+        .3
+    );
+
+}
+
+
+/* =========================
+   NO BUTTON
+========================= */
+
+#noDate{
+
+    position:absolute;
+
+    left:62%;
+
+    top:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    border:none;
+
+    padding:
+    15px 30px;
+
+    border-radius:50px;
+
+    background:#eeeeee;
+
+    color:#555;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+
+    left 1.5s
+    cubic-bezier(
+        .22,
+        .75,
+        .25,
+        1
+    ),
+
+    top 1.5s
+    cubic-bezier(
+        .22,
+        .75,
+        .25,
+        1
+    );
+
+    touch-action:none;
+
+}
+
+
+#dateMessage{
+
+    position:absolute;
+
+    bottom:0;
+
+    left:0;
+
+    right:0;
+
+    color:#b52d63;
+
+    font-weight:600;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:650px){
+
+    .container{
+
+        padding:
+        30px 5px;
+
+    }
+
+    .gallery{
+
+        grid-template-columns:
+        1fr;
+
+    }
+
+    .photo img{
+
+        height:300px;
+
+    }
+
+    .intro{
+
+        font-size:16px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="background"></div>
+
+
+<div class="container">
+
+
+    <div class="eyebrow">
+
+        JUST FOR YOU ❤️
+
+    </div>
+
+
+    <h1>
+
+        You know what?
+
+    </h1>
+
+
+    <p class="intro">
+
+        Aapko to Malum Hi Hoga Mera chahna or na chahna ❤️
+
+        <br>
+
+        Shayad jitna main jata sakta,
+        usse kahi zyada.
+
+    </p>
+
+
+    <!-- =========================
+         PHOTOS
+    ========================== -->
+
+    <div class="gallery">
+
+
+        <div class="photo">
+
+            <img
+            src="images\photo1.jpg"
+            alt="Unforgetable moment">
+
+        </div>
+
+
+        <div class="photo">
+
+            <img
+            src="images\photo2.jpg"
+            alt="US">
+
+        </div>
+
+
+        <div class="photo">
+
+            <img
+            src="images\photo3.jpg"
+            alt="Beautiful memory">
+
+        </div>
+
+
+        <div class="photo">
+
+            <img
+            src="images\photo4.jpg"
+            alt="Precious">
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         LOVE NOTE
+    ========================== -->
+
+    <div class="note">
+
+
+        <h2>
+
+            Ek chhoti si baat... 💌
+
+        </h2>
+
+
+        <p>
+
+            Mohabbat Ki Koi Wajah Nahi Hoti,
+            Bas Hote Hote Ho Jati Hai.
+
+            <br><br>
+
+            Aapke saath thoda sa waqt bhi
+            somehow special lagta hai.
+
+        </p>
+
+
+        <div class="shayari">
+
+            "Kuch log milkar bhi yaad nahi rehte,
+
+            <br>
+
+            Aur kuch log ek pal mein
+            dil ke bahut kareeb ho jaate hain." ❤️
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         DATE QUESTION
+    ========================== -->
+
+    <div class="question">
+
+
+        <h2>
+
+            Would you go on a date with me? 🌷
+
+        </h2>
+
+
+        <p>
+
+            Ek simple si date...
+            bas aap aur main. ❤️
+
+        </p>
+
+
+        <div class="button-area">
+
+
+            <button id="yesDate">
+
+                YES ❤️
+
+            </button>
+
+
+            <button id="noDate">
+
+                NO 😭
+
+            </button>
+
+
+            <div id="dateMessage">
+
+                Think carefully... 👀
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const noDate =
+document.getElementById(
+    "noDate"
+);
+
+const yesDate =
+document.getElementById(
+    "yesDate"
+);
+
+const buttonArea =
+document.querySelector(
+    ".button-area"
+);
+
+const dateMessage =
+document.getElementById(
+    "dateMessage"
+);
+
+
+let oldX = null;
+let oldY = null;
+
+
+/* =========================
+   MOVE NO
+========================= */
+
+function moveDateNo(){
+
+
+    const width =
+    buttonArea.clientWidth;
+
+    const height =
+    buttonArea.clientHeight;
+
+
+    const buttonWidth =
+    noDate.offsetWidth;
+
+    const buttonHeight =
+    noDate.offsetHeight;
+
+
+    const safe = 15;
+
+
+    const minX =
+    safe +
+    buttonWidth / 2;
+
+
+    const maxX =
+    width -
+    safe -
+    buttonWidth / 2;
+
+
+    const minY =
+    safe +
+    buttonHeight / 2;
+
+
+    const maxY =
+    height -
+    safe -
+    buttonHeight / 2;
+
+
+    let x;
+    let y;
+
+    let distance;
+
+    let tries = 0;
+
+
+    do{
+
+        x =
+        minX +
+        Math.random() *
+        (maxX-minX);
+
+
+        y =
+        minY +
+        Math.random() *
+        (maxY-minY);
+
+
+        if(oldX !== null){
+
+            distance =
+            Math.sqrt(
+
+                Math.pow(
+                    x-oldX,
+                    2
+                )
+
+                +
+
+                Math.pow(
+                    y-oldY,
+                    2
+                )
+
+            );
+
+        }
+        else{
+
+            distance=9999;
+
+        }
+
+
+        tries++;
+
+
+    }
+
+    while(
+        distance < 120 &&
+        tries < 100
+    );
+
+
+    x =
+    Math.max(
+        minX,
+        Math.min(
+            x,
+            maxX
+        )
+    );
+
+
+    y =
+    Math.max(
+        minY,
+        Math.min(
+            y,
+            maxY
+        )
+    );
+
+
+    oldX=x;
+    oldY=y;
+
+
+    noDate.style.left =
+    x+"px";
+
+
+    noDate.style.top =
+    y+"px";
+
+
+    dateMessage.textContent =
+    "No is getting harder to catch 😂❤️";
+
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+noDate.addEventListener(
+    "mouseenter",
+    moveDateNo
+);
+
+
+/* =========================
+   MOBILE
+========================= */
+
+noDate.addEventListener(
+    "touchstart",
+    function(e){
+
+        e.preventDefault();
+
+        moveDateNo();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* =========================
+   YES
+========================= */
+
+yesDate.addEventListener(
+    "click",
+    function(){
+
+        yesDate.textContent =
+        "YAYYY ❤️";
+
+        dateMessage.textContent =
+        "Best decision ever 🥺❤️";
+
+
+        setTimeout(
+            function(){
+
+                window.location.href =
+                "date.html";
+
+            },
+            900
+        );
+
+    }
+);
+
+
+</script>
+
+</body>
+
+</html>

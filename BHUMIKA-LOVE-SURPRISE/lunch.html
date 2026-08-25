@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+
+<title>Lunch Date 🍝❤️</title>
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    margin:0;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body{
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #3a1818,
+            #713c35,
+            #c8785c
+        );
+
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:0;
+
+}
+
+
+.glow{
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    border-radius:50%;
+
+    filter:blur(110px);
+
+    opacity:.35;
+
+}
+
+
+.glow.one{
+
+    left:-180px;
+
+    top:-180px;
+
+    background:#ff9d6c;
+
+    animation:
+        glowOne
+        10s
+        infinite
+        alternate
+        ease-in-out;
+
+}
+
+
+.glow.two{
+
+    right:-180px;
+
+    bottom:-180px;
+
+    background:#ffcf91;
+
+    animation:
+        glowTwo
+        12s
+        infinite
+        alternate
+        ease-in-out;
+
+}
+
+
+@keyframes glowOne{
+
+    to{
+
+        transform:
+            translate(
+                180px,
+                150px
+            )
+            scale(1.2);
+
+    }
+
+}
+
+
+@keyframes glowTwo{
+
+    to{
+
+        transform:
+            translate(
+                -180px,
+                -130px
+            )
+            scale(1.2);
+
+    }
+
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.hearts{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    color:#ffe3ce;
+
+    opacity:.35;
+
+    font-size:20px;
+
+    animation:
+        heartFloat
+        linear
+        infinite;
+
+}
+
+
+.hearts span:nth-child(1){
+
+    left:8%;
+
+    animation-duration:10s;
+
+}
+
+
+.hearts span:nth-child(2){
+
+    left:24%;
+
+    animation-duration:13s;
+
+    animation-delay:2s;
+
+}
+
+
+.hearts span:nth-child(3){
+
+    left:40%;
+
+    animation-duration:11s;
+
+    animation-delay:4s;
+
+}
+
+
+.hearts span:nth-child(4){
+
+    left:57%;
+
+    animation-duration:14s;
+
+    animation-delay:1s;
+
+}
+
+
+.hearts span:nth-child(5){
+
+    left:73%;
+
+    animation-duration:12s;
+
+    animation-delay:3s;
+
+}
+
+
+.hearts span:nth-child(6){
+
+    left:89%;
+
+    animation-duration:15s;
+
+    animation-delay:5s;
+
+}
+
+
+@keyframes heartFloat{
+
+    0%{
+
+        transform:
+            translateY(0)
+            scale(.7);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.35;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-120vh)
+            rotate(25deg)
+            scale(1.1);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card{
+
+    position:relative;
+
+    z-index:5;
+
+    width:
+        min(
+            720px,
+            94vw
+        );
+
+    height:
+        min(
+            720px,
+            90vh
+        );
+
+    padding:
+        40px 30px;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    border-radius:40px;
+
+    background:
+        rgba(
+            255,
+            248,
+            243,
+            .94
+        );
+
+    backdrop-filter:
+        blur(22px);
+
+    -webkit-backdrop-filter:
+        blur(22px);
+
+    box-shadow:
+
+        0 30px 100px
+        rgba(
+            0,
+            0,
+            0,
+            .30
+        );
+
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.label{
+
+    color:#a85a3c;
+
+    font-size:11px;
+
+    font-weight:800;
+
+    letter-spacing:4px;
+
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+h1{
+
+    margin:
+        10px 0;
+
+    color:#71362c;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            40px,
+            7vw,
+            60px
+        );
+
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.description{
+
+    max-width:570px;
+
+    margin:
+        0 auto 15px;
+
+    color:#765c55;
+
+    line-height:1.7;
+
+    font-size:16px;
+
+}
+
+
+/* =====================================================
+   PLATE AREA
+===================================================== */
+
+.plate-area{
+
+    position:relative;
+
+    width:230px;
+
+    height:155px;
+
+    margin:
+        5px auto 15px;
+
+}
+
+
+/* =====================================================
+   PLATE
+===================================================== */
+
+.plate{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:5px;
+
+    transform:
+        translateX(-50%);
+
+    width:180px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #e6dcd7
+        );
+
+    box-shadow:
+        0 15px 30px
+        rgba(
+            80,
+            40,
+            25,
+            .18
+        );
+
+    animation:
+        plateFloat
+        4s
+        infinite
+        ease-in-out;
+
+}
+
+
+@keyframes plateFloat{
+
+    50%{
+
+        transform:
+            translateX(-50%)
+            translateY(-5px);
+
+    }
+
+}
+
+
+/* =====================================================
+   FOOD
+===================================================== */
+
+.food{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:28px;
+
+    transform:
+        translateX(-50%);
+
+    width:120px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #f4b05d 0 18%,
+            #d96245 19% 35%,
+            #e48a52 36% 55%,
+            #c74b38 56% 100%
+        );
+
+    box-shadow:
+        inset 0 4px 8px
+        rgba(
+            80,
+            35,
+            20,
+            .18
+        );
+
+}
+
+
+/* =====================================================
+   STEAM
+===================================================== */
+
+.steam{
+
+    position:absolute;
+
+    bottom:95px;
+
+    width:4px;
+
+    height:32px;
+
+    border-radius:50%;
+
+    background:#c8aaa0;
+
+    opacity:.45;
+
+    animation:
+        steam
+        2.8s
+        infinite
+        ease-in-out;
+
+}
+
+
+.steam.one{
+
+    left:82px;
+
+}
+
+
+.steam.two{
+
+    left:110px;
+
+    animation-delay:.7s;
+
+}
+
+
+.steam.three{
+
+    left:137px;
+
+    animation-delay:1.2s;
+
+}
+
+
+@keyframes steam{
+
+    0%{
+
+        transform:
+            translateY(5px)
+            scale(.8);
+
+        opacity:0;
+
+    }
+
+    50%{
+
+        opacity:.45;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-25px)
+            scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =====================================================
+   QUOTE
+===================================================== */
+
+.quote{
+
+    max-width:570px;
+
+    margin:
+        0 auto;
+
+    color:#914a38;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:20px;
+
+    font-style:italic;
+
+    line-height:1.6;
+
+}
+
+
+.small{
+
+    margin-top:7px;
+
+    color:#8b726a;
+
+    font-size:14px;
+
+}
+
+
+/* =====================================================
+   QUESTION
+===================================================== */
+
+.question{
+
+    position:absolute;
+
+    left:20px;
+
+    right:20px;
+
+    bottom:25px;
+
+    min-height:105px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+.question h2{
+
+    margin:
+        0 0 16px;
+
+    color:#71362c;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            19px,
+            4vw,
+            27px
+        );
+
+}
+
+
+/* =====================================================
+   BUTTON AREA
+===================================================== */
+
+.buttons{
+
+    position:relative;
+
+    width:
+        min(
+            420px,
+            90vw
+        );
+
+    height:58px;
+
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.answer{
+
+    position:absolute;
+
+    top:0;
+
+    width:145px;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+
+        left .8s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        ),
+
+        top .8s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        ),
+
+        transform .3s ease;
+
+}
+
+
+/* =====================================================
+   THODA SA
+===================================================== */
+
+#little{
+
+    left:30px;
+
+    background:#eee7e4;
+
+    color:#76584e;
+
+    z-index:10;
+
+}
+
+
+/* =====================================================
+   BAHUT
+===================================================== */
+
+#aLot{
+
+    right:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b65050,
+            #dd7a75
+        );
+
+    color:white;
+
+    box-shadow:
+        0 10px 28px
+        rgba(
+            150,
+            55,
+            55,
+            .25
+        );
+
+    z-index:5;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    .card{
+
+        width:94vw;
+
+        height:88vh;
+
+        padding:
+            30px 18px;
+
+    }
+
+
+    .description{
+
+        font-size:14px;
+
+    }
+
+
+    .plate-area{
+
+        transform:
+            scale(.9);
+
+        margin:
+            0 auto 5px;
+
+    }
+
+
+    .quote{
+
+        font-size:17px;
+
+    }
+
+
+    .small{
+
+        font-size:12px;
+
+    }
+
+
+    .question{
+
+        bottom:20px;
+
+    }
+
+
+    .buttons{
+
+        width:
+            min(
+                330px,
+                88vw
+            );
+
+    }
+
+
+    .answer{
+
+        width:125px;
+
+        height:48px;
+
+        font-size:13px;
+
+    }
+
+
+    #little{
+
+        left:5px;
+
+    }
+
+
+    #aLot{
+
+        right:5px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL PHONE
+===================================================== */
+
+@media(max-width:380px){
+
+    .question h2{
+
+        font-size:18px;
+
+    }
+
+
+    .buttons{
+
+        width:290px;
+
+    }
+
+
+    .answer{
+
+        width:115px;
+
+        font-size:12px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="glow one"></div>
+
+    <div class="glow two"></div>
+
+
+    <div class="hearts">
+
+        <span>♡</span>
+
+        <span>♥</span>
+
+        <span>♡</span>
+
+        <span>💕</span>
+
+        <span>♡</span>
+
+        <span>💗</span>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN CARD
+===================================================== -->
+
+<div class="card">
+
+
+    <div class="label">
+
+        A LITTLE LUNCH DATE 🍝❤️
+
+    </div>
+
+
+    <h1>
+
+        Good Food & You
+
+    </h1>
+
+
+    <p class="description">
+
+        Ek achha sa lunch...
+
+        favourite food...
+
+        endless conversations...
+
+        aur saamne aap. ❤️
+
+        <br>
+
+        Mujhe lagta hai ye combination
+
+        kaafi perfect hoga.
+
+    </p>
+
+
+
+    <!-- =================================================
+         PLATE
+    ================================================== -->
+
+    <div class="plate-area">
+
+
+        <div class="steam one"></div>
+
+        <div class="steam two"></div>
+
+        <div class="steam three"></div>
+
+
+        <div class="food"></div>
+
+        <div class="plate"></div>
+
+
+    </div>
+
+
+
+    <div class="quote">
+
+        "Khana kitna bhi tasty ho...
+
+        aapke saath share karne se
+
+        aur special ho jayega." ❤️
+
+    </div>
+
+
+    <div class="small">
+
+        P.S. — Fries share karne padenge...
+
+        warna date cancel. 😂❤️
+
+    </div>
+
+
+
+    <!-- =================================================
+         QUESTION
+    ================================================== -->
+
+    <div class="question">
+
+
+        <h2>
+
+            Kya aapne mujhe itne dino mein yaad kiya? 🥺
+
+        </h2>
+
+
+        <div class="buttons">
+
+
+            <button
+                class="answer"
+                id="little">
+
+                Thoda Sa 😌
+
+            </button>
+
+
+            <button
+                class="answer"
+                id="aLot">
+
+                Bahut ❤️
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const little =
+    document.getElementById(
+        "little"
+    );
+
+
+const aLot =
+    document.getElementById(
+        "aLot"
+    );
+
+
+const buttonArea =
+    document.querySelector(
+        ".buttons"
+    );
+
+
+/* =====================================================
+   POSITION MEMORY
+===================================================== */
+
+let previousX = null;
+
+let previousY = null;
+
+
+/* =====================================================
+   MOVE THODA SA
+===================================================== */
+
+function moveLittle(){
+
+    const areaWidth =
+        buttonArea.clientWidth;
+
+    const areaHeight =
+        buttonArea.clientHeight;
+
+
+    const buttonWidth =
+        little.offsetWidth;
+
+    const buttonHeight =
+        little.offsetHeight;
+
+
+    const padding = 5;
+
+
+    /*
+       SAFE MOVEMENT LIMIT
+    */
+
+    const minX =
+        padding;
+
+    const maxX =
+        areaWidth -
+        buttonWidth -
+        padding;
+
+
+    const minY =
+        padding;
+
+    const maxY =
+        areaHeight -
+        buttonHeight -
+        padding;
+
+
+    let x;
+
+    let y;
+
+    let distance;
+
+    let attempts = 0;
+
+
+    /*
+       Generate a new position.
+    */
+
+    do{
+
+        x =
+            minX +
+            Math.random() *
+            Math.max(
+                1,
+                maxX - minX
+            );
+
+
+        y =
+            minY +
+            Math.random() *
+            Math.max(
+                1,
+                maxY - minY
+            );
+
+
+        if(
+            previousX !== null
+        ){
+
+            distance =
+                Math.sqrt(
+
+                    Math.pow(
+                        x - previousX,
+                        2
+                    )
+
+                    +
+
+                    Math.pow(
+                        y - previousY,
+                        2
+                    )
+
+                );
+
+        }
+        else{
+
+            distance = 9999;
+
+        }
+
+
+        attempts++;
+
+
+    }
+
+    while(
+
+        distance < 100 &&
+
+        attempts < 80
+
+    );
+
+
+    /*
+       FINAL SAFETY CLAMP
+    */
+
+    x =
+        Math.max(
+            minX,
+            Math.min(
+                x,
+                maxX
+            )
+        );
+
+
+    y =
+        Math.max(
+            minY,
+            Math.min(
+                y,
+                maxY
+            )
+        );
+
+
+    previousX=x;
+
+    previousY=y;
+
+
+    /*
+       SMOOTH MOVE
+    */
+
+    little.style.left =
+        x + "px";
+
+
+    little.style.top =
+        y + "px";
+
+}
+
+
+/* =====================================================
+   DESKTOP
+===================================================== */
+
+little.addEventListener(
+    "mouseenter",
+    moveLittle
+);
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+little.addEventListener(
+    "touchstart",
+    function(event){
+
+        event.preventDefault();
+
+        moveLittle();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* =====================================================
+   CLICK BACKUP
+===================================================== */
+
+little.addEventListener(
+    "click",
+    function(event){
+
+        event.preventDefault();
+
+        moveLittle();
+
+    }
+);
+
+
+/* =====================================================
+   BAHUT BUTTON
+===================================================== */
+
+aLot.addEventListener(
+    "click",
+    function(){
+
+        window.location.href =
+            "surprise.html";
+
+    }
+);
+
+
+/* =====================================================
+   RESIZE SAFETY
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    function(){
+
+        previousX=null;
+
+        previousY=null;
+
+
+        little.style.left =
+            "30px";
+
+
+        little.style.top =
+            "0px";
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+<title>One Last Surprise ❤️</title>
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body{
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 30%,
+            #ff9ebd,
+            #b94172 45%,
+            #3b1029 100%
+        );
+
+}
+
+
+/* =====================================================
+   ANIMATED BACKGROUND
+===================================================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+
+.glow{
+
+    position:absolute;
+
+    width:450px;
+
+    height:450px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.35;
+
+}
+
+
+.glow.one{
+
+    left:-180px;
+
+    top:-180px;
+
+    background:#ffb5d0;
+
+    animation:
+        glowOne
+        8s
+        infinite
+        alternate
+        ease-in-out;
+
+}
+
+
+.glow.two{
+
+    right:-180px;
+
+    bottom:-180px;
+
+    background:#ff5d9c;
+
+    animation:
+        glowTwo
+        10s
+        infinite
+        alternate
+        ease-in-out;
+
+}
+
+
+@keyframes glowOne{
+
+    to{
+
+        transform:
+            translate(180px,150px)
+            scale(1.2);
+
+    }
+
+}
+
+
+@keyframes glowTwo{
+
+    to{
+
+        transform:
+            translate(-170px,-130px)
+            scale(1.2);
+
+    }
+
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.hearts{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+
+.heart{
+
+    position:absolute;
+
+    bottom:-60px;
+
+    color:#fff;
+
+    font-size:22px;
+
+    opacity:.45;
+
+    animation:
+        heartUp
+        linear
+        infinite;
+
+}
+
+
+.heart:nth-child(1){
+
+    left:7%;
+    animation-duration:9s;
+
+}
+
+
+.heart:nth-child(2){
+
+    left:18%;
+    animation-duration:12s;
+    animation-delay:2s;
+
+}
+
+
+.heart:nth-child(3){
+
+    left:31%;
+    animation-duration:10s;
+    animation-delay:4s;
+
+}
+
+
+.heart:nth-child(4){
+
+    left:47%;
+    animation-duration:13s;
+    animation-delay:1s;
+
+}
+
+
+.heart:nth-child(5){
+
+    left:63%;
+    animation-duration:11s;
+    animation-delay:3s;
+
+}
+
+
+.heart:nth-child(6){
+
+    left:78%;
+    animation-duration:14s;
+    animation-delay:5s;
+
+}
+
+
+.heart:nth-child(7){
+
+    left:91%;
+    animation-duration:10s;
+    animation-delay:2s;
+
+}
+
+
+@keyframes heartUp{
+
+    0%{
+
+        transform:
+            translateY(0)
+            scale(.6)
+            rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:.5;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-120vh)
+            scale(1.2)
+            rotate(25deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =====================================================
+   MAIN CARD
+===================================================== */
+
+.card{
+
+    position:relative;
+
+    z-index:10;
+
+    width:
+        min(
+            900px,
+            94vw
+        );
+
+    height:
+        min(
+            760px,
+            92vh
+        );
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:35px;
+
+    text-align:center;
+
+    border-radius:42px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .93
+        );
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    box-shadow:
+
+        0 30px 100px
+        rgba(
+            70,
+            0,
+            35,
+            .35
+        );
+
+}
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+.music-button{
+
+    position:absolute;
+
+    right:18px;
+
+    top:18px;
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .8
+        );
+
+    color:#a83260;
+
+    font-size:18px;
+
+    box-shadow:
+        0 8px 20px
+        rgba(
+            100,
+            20,
+            50,
+            .12
+        );
+
+    z-index:50;
+
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.intro{
+
+    transition:
+        opacity .6s ease;
+
+}
+
+
+.intro.hide{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.label{
+
+    color:#c04470;
+
+    font-size:11px;
+
+    font-weight:800;
+
+    letter-spacing:4px;
+
+}
+
+
+h1{
+
+    margin:
+        12px 0 5px;
+
+    color:#9d2757;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            38px,
+            8vw,
+            64px
+        );
+
+}
+
+
+.subtitle{
+
+    color:#775765;
+
+    font-size:16px;
+
+    margin:
+        0 0 25px;
+
+}
+
+
+/* =====================================================
+   GIFT AREA
+===================================================== */
+
+.gift-area{
+
+    position:relative;
+
+    width:260px;
+
+    height:260px;
+
+    margin:20px auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    -webkit-tap-highlight-color:transparent;
+
+}
+
+
+.gift{
+
+    position:relative;
+
+    width:125px;
+
+    height:105px;
+
+    animation:
+        giftFloat
+        2.8s
+        infinite
+        ease-in-out;
+
+}
+
+
+.gift-shadow{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:35px;
+
+    transform:
+        translateX(-50%);
+
+    width:150px;
+
+    height:25px;
+
+    border-radius:50%;
+
+    background:
+        rgba(
+            100,
+            20,
+            50,
+            .18
+        );
+
+    filter:blur(8px);
+
+}
+
+
+@keyframes giftFloat{
+
+    0%,
+    100%{
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-10px)
+            rotate(-1deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   GIFT BOX
+===================================================== */
+
+.box{
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:125px;
+
+    height:75px;
+
+    border-radius:
+        8px 8px 15px 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e84e7a,
+            #b92e5b
+        );
+
+    box-shadow:
+        0 15px 30px
+        rgba(
+            120,
+            25,
+            60,
+            .25
+        );
+
+}
+
+
+.lid{
+
+    position:absolute;
+
+    left:-7px;
+
+    top:15px;
+
+    width:139px;
+
+    height:28px;
+
+    border-radius:8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f45b88,
+            #c63263
+        );
+
+    transform-origin:
+        center bottom;
+
+    transition:
+
+        transform
+        1s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        ),
+
+        top
+        1s
+        ease;
+
+    z-index:5;
+
+}
+
+
+.ribbon-vertical{
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    transform:
+        translateX(-50%);
+
+    width:22px;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffd36d,
+            #ffecaa,
+            #f4b93d
+        );
+
+}
+
+
+.ribbon-horizontal{
+
+    position:absolute;
+
+    left:0;
+
+    top:43px;
+
+    width:100%;
+
+    height:18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffd36d,
+            #ffecaa,
+            #f4b93d
+        );
+
+}
+
+
+/* =====================================================
+   BOW
+===================================================== */
+
+.bow{
+
+    position:absolute;
+
+    top:-2px;
+
+    left:50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index:10;
+
+}
+
+
+.bow-left,
+.bow-right{
+
+    position:absolute;
+
+    width:38px;
+
+    height:25px;
+
+    background:#ffd36d;
+
+    border-radius:
+        50% 50% 50% 10%;
+
+}
+
+
+.bow-left{
+
+    right:7px;
+
+    transform:
+        rotate(28deg);
+
+}
+
+
+.bow-right{
+
+    left:7px;
+
+    transform:
+        scaleX(-1)
+        rotate(28deg);
+
+}
+
+
+.bow-center{
+
+    position:absolute;
+
+    left:-8px;
+
+    top:7px;
+
+    width:16px;
+
+    height:16px;
+
+    border-radius:50%;
+
+    background:#e9a72c;
+
+    z-index:2;
+
+}
+
+
+/* =====================================================
+   GIFT OPEN
+===================================================== */
+
+.gift.open .lid{
+
+    transform:
+        translateY(-95px)
+        rotate(-8deg);
+
+}
+
+
+/* =====================================================
+   TAP TEXT
+===================================================== */
+
+.tap-text{
+
+    margin-top:5px;
+
+    color:#9d4968;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    animation:
+        textPulse
+        1.8s
+        infinite
+        ease-in-out;
+
+}
+
+
+@keyframes textPulse{
+
+    50%{
+
+        opacity:.45;
+
+    }
+
+}
+
+
+/* =====================================================
+   FINAL MESSAGE
+===================================================== */
+
+.message{
+
+    position:absolute;
+
+    inset:0;
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1fr)
+        300px;
+
+    gap:35px;
+
+    align-items:center;
+
+    padding:
+        55px 55px 35px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transform:
+        scale(.7);
+
+    transition:
+
+        opacity
+        1s
+        ease,
+
+        transform
+        1s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        );
+
+}
+
+
+.message.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+    transform:
+        scale(1);
+
+}
+
+
+/* =====================================================
+   LEFT SIDE
+===================================================== */
+
+.message-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.message-heart{
+
+    font-size:55px;
+
+    margin:
+        0 0 8px;
+
+    animation:
+        heartBeat
+        1.2s
+        infinite;
+
+}
+
+
+@keyframes heartBeat{
+
+    0%,
+    100%{
+
+        transform:
+            scale(1);
+
+    }
+
+    50%{
+
+        transform:
+            scale(1.25);
+
+    }
+
+}
+
+
+.message-title{
+
+    color:#a82458;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            40px,
+            5vw,
+            65px
+        );
+
+    line-height:1.1;
+
+    margin:0 0 15px;
+
+}
+
+
+.message-text{
+
+    max-width:440px;
+
+    color:#765564;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:19px;
+
+    line-height:1.75;
+
+}
+
+
+.message-text strong{
+
+    color:#c04470;
+
+}
+
+
+.final-line{
+
+    margin-top:18px;
+
+    color:#c04470;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    line-height:1.5;
+
+}
+
+
+/* =====================================================
+   VIDEO SIDE
+===================================================== */
+
+.video-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:100%;
+
+}
+
+
+.video-title{
+
+    margin-bottom:10px;
+
+    color:#a83260;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:17px;
+
+    font-weight:700;
+
+}
+
+
+/* =====================================================
+   9:16 VIDEO
+===================================================== */
+
+.surprise-video{
+
+    display:block;
+
+    width:240px;
+
+    height:426.67px;
+
+    aspect-ratio:9 / 16;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    background:#1c0712;
+
+    box-shadow:
+
+        0 18px 40px
+        rgba(
+            80,
+            10,
+            40,
+            .28
+        );
+
+}
+
+
+.video-note{
+
+    margin-top:9px;
+
+    color:#9d6b7d;
+
+    font-size:11px;
+
+}
+
+
+/* =====================================================
+   SPARKLES
+===================================================== */
+
+.sparkles{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+
+.sparkle{
+
+    position:absolute;
+
+    opacity:0;
+
+    font-size:24px;
+
+}
+
+
+.message.show
+~ .sparkles
+.sparkle{
+
+    animation:
+        sparkle
+        2s
+        infinite
+        ease-in-out;
+
+}
+
+
+.sparkle:nth-child(1){
+
+    left:8%;
+    top:18%;
+
+}
+
+
+.sparkle:nth-child(2){
+
+    left:87%;
+    top:18%;
+
+    animation-delay:
+        .4s !important;
+
+}
+
+
+.sparkle:nth-child(3){
+
+    left:15%;
+    top:75%;
+
+    animation-delay:
+        .8s !important;
+
+}
+
+
+.sparkle:nth-child(4){
+
+    left:86%;
+    top:76%;
+
+    animation-delay:
+        1.2s !important;
+
+}
+
+
+@keyframes sparkle{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            scale(.5)
+            rotate(0deg);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:
+            scale(1.3)
+            rotate(90deg);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            scale(.5)
+            rotate(180deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media(max-width:800px){
+
+    .card{
+
+        width:94vw;
+
+    }
+
+
+    .message{
+
+        grid-template-columns:
+            1fr 250px;
+
+        gap:20px;
+
+        padding:
+            50px 25px 25px;
+
+    }
+
+
+    .surprise-video{
+
+        width:200px;
+
+        height:355.56px;
+
+    }
+
+
+    .message-text{
+
+        font-size:17px;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:650px){
+
+    body{
+
+        overflow:hidden;
+
+    }
+
+
+    .card{
+
+        width:94vw;
+
+        height:92vh;
+
+        padding:20px 15px;
+
+        border-radius:32px;
+
+    }
+
+
+    .message{
+
+        position:absolute;
+
+        inset:0;
+
+        display:flex;
+
+        flex-direction:column;
+
+        justify-content:flex-start;
+
+        align-items:center;
+
+        overflow-y:auto;
+
+        padding:
+            45px 18px 25px;
+
+        gap:12px;
+
+    }
+
+
+    .message-left{
+
+        flex-shrink:0;
+
+    }
+
+
+    .message-heart{
+
+        font-size:40px;
+
+    }
+
+
+    .message-title{
+
+        font-size:
+            clamp(
+                34px,
+                10vw,
+                48px
+            );
+
+        margin-bottom:8px;
+
+    }
+
+
+    .message-text{
+
+        font-size:15px;
+
+        line-height:1.5;
+
+        max-width:400px;
+
+    }
+
+
+    .final-line{
+
+        margin-top:8px;
+
+        font-size:12px;
+
+    }
+
+
+    .video-section{
+
+        flex-shrink:0;
+
+        margin-top:5px;
+
+    }
+
+
+    .video-title{
+
+        font-size:15px;
+
+        margin-bottom:7px;
+
+    }
+
+
+    .surprise-video{
+
+        width:180px;
+
+        height:320px;
+
+        border-radius:17px;
+
+    }
+
+
+    .video-note{
+
+        margin-top:6px;
+
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL MOBILE
+===================================================== */
+
+@media(max-width:380px){
+
+    .message{
+
+        padding-top:42px;
+
+    }
+
+
+    .message-heart{
+
+        font-size:34px;
+
+    }
+
+
+    .message-title{
+
+        font-size:32px;
+
+    }
+
+
+    .message-text{
+
+        font-size:14px;
+
+    }
+
+
+    .surprise-video{
+
+        width:160px;
+
+        height:284.44px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL HEIGHT
+===================================================== */
+
+@media(max-height:700px){
+
+    .card{
+
+        height:94vh;
+
+    }
+
+
+    .message{
+
+        padding-top:35px;
+
+    }
+
+
+    .surprise-video{
+
+        width:190px;
+
+        height:337.78px;
+
+    }
+
+
+    .message-text{
+
+        font-size:15px;
+
+        line-height:1.45;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ANIMATED BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="glow one"></div>
+
+    <div class="glow two"></div>
+
+
+    <div class="hearts">
+
+        <div class="heart">♡</div>
+
+        <div class="heart">♥</div>
+
+        <div class="heart">♡</div>
+
+        <div class="heart">💕</div>
+
+        <div class="heart">♡</div>
+
+        <div class="heart">💗</div>
+
+        <div class="heart">♥</div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN CARD
+===================================================== -->
+
+<div class="card">
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button
+        class="music-button"
+        id="musicButton">
+
+        🔇
+
+    </button>
+
+
+
+    <!-- =================================================
+         INTRO / GIFT
+    ================================================== -->
+
+    <div
+        class="intro"
+        id="intro">
+
+
+        <div class="label">
+
+            ONE LAST SURPRISE ❤️
+
+        </div>
+
+
+        <h1>
+
+            I Have Something For You
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Bas ek chhota sa gift...
+
+            sirf aapke liye. 🎁
+
+        </p>
+
+
+
+        <div
+            class="gift-area"
+            id="giftArea">
+
+
+            <div class="gift-shadow"></div>
+
+
+            <div
+                class="gift"
+                id="gift">
+
+
+                <div class="box">
+
+                    <div
+                        class="ribbon-vertical">
+                    </div>
+
+                    <div
+                        class="ribbon-horizontal">
+                    </div>
+
+                </div>
+
+
+                <div class="lid">
+
+                    <div
+                        class="ribbon-vertical">
+                    </div>
+
+                </div>
+
+
+                <div class="bow">
+
+                    <div
+                        class="bow-left">
+                    </div>
+
+                    <div
+                        class="bow-right">
+                    </div>
+
+                    <div
+                        class="bow-center">
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="tap-text">
+
+            🎁 Tap the gift 🎁
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         FINAL MESSAGE
+    ================================================== -->
+
+    <div
+        class="message"
+        id="message">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="message-left">
+
+
+            <div class="message-heart">
+
+                ❤️
+
+            </div>
+
+
+            <h2 class="message-title">
+
+                MISS YOU A LOT
+
+            </h2>
+
+
+            <p class="message-text">
+
+                Shayad main har baar keh nahi pata...
+
+                lekin genuinely
+
+                bahut special ho aap mere liye. ❤️
+
+                <br><br>
+
+                Aur haan...
+
+                <strong>
+                    I really miss you.
+                </strong>
+
+            </p>
+
+
+            <div class="final-line">
+
+                Maybe someday...
+
+                this won't be just a webpage. ❤️
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT SIDE — 9:16 VIDEO
+        ================================================== -->
+
+        <div class="video-section">
+
+
+            <div class="video-title">
+
+                🎬 A Little Something For You ❤️
+
+            </div>
+
+
+            <video
+                id="surpriseVideo"
+                class="surprise-video"
+                controls
+                playsinline
+                preload="metadata">
+
+
+                <source
+                    src="./surprise-video.mp4"
+                    type="video/mp4">
+
+
+                Your browser does not support
+                the video element.
+
+
+            </video>
+
+
+            <div class="video-note">
+
+                Watch this till the end... ❤️
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         SPARKLES
+    ================================================== -->
+
+    <div class="sparkles">
+
+        <div class="sparkle">✦</div>
+
+        <div class="sparkle">✧</div>
+
+        <div class="sparkle">✦</div>
+
+        <div class="sparkle">♡</div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     BACKGROUND MUSIC
+===================================================== -->
+
+<audio
+    id="loveSong"
+    loop>
+
+    <source
+        src="love-song.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const giftArea =
+    document.getElementById(
+        "giftArea"
+    );
+
+
+const gift =
+    document.getElementById(
+        "gift"
+    );
+
+
+const intro =
+    document.getElementById(
+        "intro"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+const musicButton =
+    document.getElementById(
+        "musicButton"
+    );
+
+
+const loveSong =
+    document.getElementById(
+        "loveSong"
+    );
+
+
+const surpriseVideo =
+    document.getElementById(
+        "surpriseVideo"
+    );
+
+
+/* =====================================================
+   GIFT CLICK
+===================================================== */
+
+giftArea.addEventListener(
+    "click",
+    function(){
+
+        if(
+            gift.classList.contains(
+                "open"
+            )
+        ){
+
+            return;
+
+        }
+
+
+        /* OPEN GIFT */
+
+        gift.classList.add(
+            "open"
+        );
+
+
+        /* START MUSIC */
+
+        playMusic();
+
+
+        /* HIDE INTRO */
+
+        setTimeout(
+            function(){
+
+                intro.classList.add(
+                    "hide"
+                );
+
+            },
+            400
+        );
+
+
+        /* SHOW FINAL SCREEN */
+
+        setTimeout(
+            function(){
+
+                message.classList.add(
+                    "show"
+                );
+
+            },
+            900
+        );
+
+    }
+);
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+function playMusic(){
+
+    loveSong.volume = 0.55;
+
+    loveSong
+        .play()
+        .then(
+            function(){
+
+                musicButton.textContent =
+                    "🔊";
+
+            }
+        )
+        .catch(
+            function(){
+
+                musicButton.textContent =
+                    "🔇";
+
+            }
+        );
+
+}
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+musicButton.addEventListener(
+    "click",
+    function(event){
+
+        event.stopPropagation();
+
+
+        if(
+            loveSong.paused
+        ){
+
+            playMusic();
+
+        }
+        else{
+
+            loveSong.pause();
+
+            musicButton.textContent =
+                "🔇";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   VIDEO PLAY
+===================================================== */
+
+/*
+   When video starts:
+
+   Background music pauses.
+
+   This prevents two audio tracks
+   from playing together.
+*/
+
+surpriseVideo.addEventListener(
+    "play",
+    function(){
+
+        if(
+            !loveSong.paused
+        ){
+
+            loveSong.pause();
+
+            musicButton.textContent =
+                "🔇";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   VIDEO PAUSE
+===================================================== */
+
+surpriseVideo.addEventListener(
+    "pause",
+    function(){
+
+        if(
+            message.classList.contains(
+                "show"
+            ) &&
+            surpriseVideo.currentTime <
+            surpriseVideo.duration
+        ){
+
+            playMusic();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   VIDEO END
+===================================================== */
+
+surpriseVideo.addEventListener(
+    "ended",
+    function(){
+
+        playMusic();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

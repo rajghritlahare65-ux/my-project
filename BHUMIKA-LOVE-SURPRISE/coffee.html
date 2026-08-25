@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+<title>Our Coffee Date ☕❤️</title>
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    margin:0;
+
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body{
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #3a2022,
+            #6d3d35,
+            #d99b78
+        );
+
+}
+
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:0;
+
+}
+
+
+.glow{
+
+    position:absolute;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.35;
+
+}
+
+
+.glow.one{
+
+    left:-180px;
+
+    top:-150px;
+
+    background:#ff9b73;
+
+    animation:
+        glowMove1
+        9s
+        infinite
+        alternate
+        ease-in-out;
+
+}
+
+
+.glow.two{
+
+    right:-180px;
+
+    bottom:-150px;
+
+    background:#ffcc9e;
+
+    animation:
+        glowMove2
+        11s
+        infinite
+        alternate
+        ease-in-out;
+
+}
+
+
+@keyframes glowMove1{
+
+    to{
+
+        transform:
+            translate(
+                180px,
+                130px
+            )
+            scale(1.2);
+
+    }
+
+}
+
+
+@keyframes glowMove2{
+
+    to{
+
+        transform:
+            translate(
+                -180px,
+                -130px
+            )
+            scale(1.2);
+
+    }
+
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.hearts{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-50px;
+
+    color:#ffe4d3;
+
+    opacity:.35;
+
+    font-size:20px;
+
+    animation:
+        floatHeart
+        linear
+        infinite;
+
+}
+
+
+.hearts span:nth-child(1){
+
+    left:10%;
+
+    animation-duration:10s;
+
+}
+
+
+.hearts span:nth-child(2){
+
+    left:25%;
+
+    animation-duration:13s;
+
+    animation-delay:2s;
+
+}
+
+
+.hearts span:nth-child(3){
+
+    left:42%;
+
+    animation-duration:11s;
+
+    animation-delay:4s;
+
+}
+
+
+.hearts span:nth-child(4){
+
+    left:58%;
+
+    animation-duration:14s;
+
+    animation-delay:1s;
+
+}
+
+
+.hearts span:nth-child(5){
+
+    left:75%;
+
+    animation-duration:12s;
+
+    animation-delay:3s;
+
+}
+
+
+.hearts span:nth-child(6){
+
+    left:88%;
+
+    animation-duration:15s;
+
+    animation-delay:5s;
+
+}
+
+
+@keyframes floatHeart{
+
+    0%{
+
+        transform:
+            translateY(0)
+            scale(.7);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.35;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-120vh)
+            rotate(25deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =====================================================
+   MAIN CARD
+===================================================== */
+
+.card{
+
+    position:relative;
+
+    z-index:5;
+
+    width:
+        min(
+            720px,
+            94vw
+        );
+
+    height:
+        min(
+            720px,
+            90vh
+        );
+
+    padding:
+        40px 30px;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    border-radius:40px;
+
+    background:
+        rgba(
+            255,
+            248,
+            243,
+            .93
+        );
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+
+        0 30px 100px
+        rgba(
+            0,
+            0,
+            0,
+            .28
+        );
+
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.label{
+
+    color:#9b5c43;
+
+    font-size:11px;
+
+    font-weight:800;
+
+    letter-spacing:4px;
+
+}
+
+
+/* =====================================================
+   HEADING
+===================================================== */
+
+h1{
+
+    margin:
+        10px 0;
+
+    color:#63372d;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            38px,
+            7vw,
+            58px
+        );
+
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.description{
+
+    max-width:570px;
+
+    margin:
+        0 auto 15px;
+
+    color:#76584e;
+
+    line-height:1.7;
+
+    font-size:16px;
+
+}
+
+
+/* =====================================================
+   COFFEE CUP
+===================================================== */
+
+.coffee-cup{
+
+    position:relative;
+
+    width:110px;
+
+    height:90px;
+
+    margin:
+        10px auto 18px;
+
+}
+
+
+.cup{
+
+    position:absolute;
+
+    left:10px;
+
+    bottom:0;
+
+    width:85px;
+
+    height:60px;
+
+    border-radius:
+        8px 8px 25px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #e7d6cf
+        );
+
+    box-shadow:
+        0 12px 25px
+        rgba(
+            70,
+            35,
+            25,
+            .18
+        );
+
+}
+
+
+.coffee{
+
+    position:absolute;
+
+    left:17px;
+
+    top:5px;
+
+    width:71px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:#6b392b;
+
+}
+
+
+.handle{
+
+    position:absolute;
+
+    right:0;
+
+    bottom:25px;
+
+    width:35px;
+
+    height:35px;
+
+    border:
+        8px solid
+        #e7d6cf;
+
+    border-left:0;
+
+    border-radius:
+        0 20px 20px 0;
+
+}
+
+
+/* =====================================================
+   STEAM
+===================================================== */
+
+.steam{
+
+    position:absolute;
+
+    bottom:67px;
+
+    width:3px;
+
+    height:28px;
+
+    background:#c8aaa0;
+
+    border-radius:50%;
+
+    opacity:.55;
+
+    animation:
+        steam
+        2.5s
+        infinite
+        ease-in-out;
+
+}
+
+
+.steam.one{
+
+    left:35px;
+
+}
+
+
+.steam.two{
+
+    left:52px;
+
+    animation-delay:.7s;
+
+}
+
+
+.steam.three{
+
+    left:68px;
+
+    animation-delay:1.2s;
+
+}
+
+
+@keyframes steam{
+
+    0%{
+
+        transform:
+            translateY(5px)
+            scale(.8);
+
+        opacity:0;
+
+    }
+
+    50%{
+
+        opacity:.5;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-18px)
+            scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* =====================================================
+   QUOTE
+===================================================== */
+
+.quote{
+
+    margin:
+        5px auto 0;
+
+    max-width:560px;
+
+    color:#8a4b3c;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:20px;
+
+    font-style:italic;
+
+    line-height:1.6;
+
+}
+
+
+/* =====================================================
+   SMALL MESSAGE
+===================================================== */
+
+.small{
+
+    margin-top:8px;
+
+    color:#8c7168;
+
+    font-size:14px;
+
+}
+
+
+/* =====================================================
+   QUESTION AREA
+===================================================== */
+
+.question{
+
+    position:absolute;
+
+    left:20px;
+
+    right:20px;
+
+    bottom:25px;
+
+    min-height:105px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+.question h2{
+
+    margin:
+        0 0 16px;
+
+    color:#63372d;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            19px,
+            4vw,
+            27px
+        );
+
+}
+
+
+/* =====================================================
+   BUTTON AREA
+
+   IMPORTANT:
+   Large area so moving button
+   has enough space.
+===================================================== */
+
+.buttons{
+
+    position:relative;
+
+    width:
+        min(
+            420px,
+            90vw
+        );
+
+    height:58px;
+
+}
+
+
+/* =====================================================
+   COMMON BUTTON
+===================================================== */
+
+.answer{
+
+    position:absolute;
+
+    top:0;
+
+    width:145px;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+
+        left .8s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        ),
+
+        top .8s
+        cubic-bezier(
+            .22,
+            .75,
+            .25,
+            1
+        ),
+
+        transform .3s ease,
+
+        box-shadow .3s ease;
+
+}
+
+
+/* =====================================================
+   MOVING BUTTON
+===================================================== */
+
+#little{
+
+    left:30px;
+
+    background:#eee7e4;
+
+    color:#76584e;
+
+    z-index:10;
+
+}
+
+
+/* =====================================================
+   FIXED BUTTON
+===================================================== */
+
+#aLot{
+
+    right:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #a95268,
+            #d77a92
+        );
+
+    color:white;
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            160,
+            70,
+            100,
+            .25
+        );
+
+    z-index:5;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    .card{
+
+        width:94vw;
+
+        height:88vh;
+
+        padding:
+            30px 18px;
+
+    }
+
+
+    .description{
+
+        font-size:14px;
+
+    }
+
+
+    .quote{
+
+        font-size:17px;
+
+    }
+
+
+    .small{
+
+        font-size:12px;
+
+    }
+
+
+    .question{
+
+        bottom:20px;
+
+    }
+
+
+    .buttons{
+
+        width:
+            min(
+                330px,
+                88vw
+            );
+
+    }
+
+
+    .answer{
+
+        width:125px;
+
+        height:48px;
+
+        font-size:13px;
+
+    }
+
+
+    #little{
+
+        left:5px;
+
+    }
+
+
+    #aLot{
+
+        right:5px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media(max-width:380px){
+
+    .question h2{
+
+        font-size:18px;
+
+    }
+
+
+    .buttons{
+
+        width:290px;
+
+    }
+
+
+    .answer{
+
+        width:115px;
+
+        font-size:12px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ANIMATED BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="glow one"></div>
+
+    <div class="glow two"></div>
+
+
+    <div class="hearts">
+
+        <span>♡</span>
+
+        <span>♥</span>
+
+        <span>♡</span>
+
+        <span>💕</span>
+
+        <span>♡</span>
+
+        <span>💗</span>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN CARD
+===================================================== -->
+
+<div class="card">
+
+
+    <div class="label">
+
+        OUR LITTLE DATE ☕❤️
+
+    </div>
+
+
+    <h1>
+
+        Just You & Me
+
+    </h1>
+
+
+    <p class="description">
+
+        Ek cozy si coffee...
+
+        thodi si baatein...
+
+        thodi si hasi...
+
+        aur shayad bahut saare
+
+        woh moments jinhe hum
+
+        baad mein yaad karke smile karein. ❤️
+
+    </p>
+
+
+    <!-- =================================================
+         ANIMATED COFFEE
+    ================================================== -->
+
+    <div class="coffee-cup">
+
+        <div class="steam one"></div>
+
+        <div class="steam two"></div>
+
+        <div class="steam three"></div>
+
+
+        <div class="cup">
+
+            <div class="coffee"></div>
+
+        </div>
+
+
+        <div class="handle"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         ROMANTIC LINE
+    ================================================== -->
+
+    <div class="quote">
+
+        "Coffee toh bahana hai...
+
+        mujhe toh bas aapke saath
+
+        thoda waqt bitana hai." ❤️
+
+    </div>
+
+
+    <div class="small">
+
+        P.S. — I promise, coffee se zyada
+
+        interesting conversation hogi. 😌
+
+    </div>
+
+
+    <!-- =================================================
+         FINAL QUESTION
+    ================================================== -->
+
+    <div class="question">
+
+
+        <h2>
+
+            Kya aapne mujhe itne dino mein yaad kiya? 🥺
+
+        </h2>
+
+
+        <div class="buttons">
+
+
+            <button
+                class="answer"
+                id="little">
+
+                Thoda Sa 😌
+
+            </button>
+
+
+            <button
+                class="answer"
+                id="aLot">
+
+                Bahut ❤️
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   GET ELEMENTS
+===================================================== */
+
+const little =
+    document.getElementById(
+        "little"
+    );
+
+
+const aLot =
+    document.getElementById(
+        "aLot"
+    );
+
+
+const buttonArea =
+    document.querySelector(
+        ".buttons"
+    );
+
+
+/* =====================================================
+   PREVIOUS POSITION
+===================================================== */
+
+let previousX = null;
+
+let previousY = null;
+
+
+/* =====================================================
+   MOVE THODA SA
+===================================================== */
+
+function moveLittle(){
+
+    const areaWidth =
+        buttonArea.clientWidth;
+
+    const areaHeight =
+        buttonArea.clientHeight;
+
+
+    const buttonWidth =
+        little.offsetWidth;
+
+    const buttonHeight =
+        little.offsetHeight;
+
+
+    /*
+       SAFE BORDER
+    */
+
+    const padding = 5;
+
+
+    /*
+       Calculate legal area.
+
+       The COMPLETE button must
+       remain inside .buttons.
+    */
+
+    const minX =
+        padding;
+
+
+    const maxX =
+        areaWidth -
+        buttonWidth -
+        padding;
+
+
+    const minY =
+        padding;
+
+
+    const maxY =
+        areaHeight -
+        buttonHeight -
+        padding;
+
+
+    let x;
+
+    let y;
+
+    let distance;
+
+    let attempts = 0;
+
+
+    /*
+       Find a position that is
+       sufficiently different.
+    */
+
+    do{
+
+        x =
+            minX +
+            Math.random() *
+            Math.max(
+                1,
+                maxX - minX
+            );
+
+
+        y =
+            minY +
+            Math.random() *
+            Math.max(
+                1,
+                maxY - minY
+            );
+
+
+        if(
+            previousX !== null
+        ){
+
+            distance =
+                Math.sqrt(
+
+                    Math.pow(
+                        x -
+                        previousX,
+                        2
+                    )
+
+                    +
+
+                    Math.pow(
+                        y -
+                        previousY,
+                        2
+                    )
+
+                );
+
+        }
+        else{
+
+            distance = 9999;
+
+        }
+
+
+        attempts++;
+
+
+    }
+    while(
+
+        distance < 100 &&
+
+        attempts < 80
+
+    );
+
+
+    /*
+       FINAL SAFETY LIMIT
+    */
+
+    x =
+        Math.max(
+            minX,
+            Math.min(
+                x,
+                maxX
+            )
+        );
+
+
+    y =
+        Math.max(
+            minY,
+            Math.min(
+                y,
+                maxY
+            )
+        );
+
+
+    previousX = x;
+
+    previousY = y;
+
+
+    /*
+       Move smoothly.
+    */
+
+    little.style.left =
+        x + "px";
+
+
+    little.style.top =
+        y + "px";
+
+}
+
+
+/* =====================================================
+   DESKTOP
+
+   Mouse enters button
+   → button moves
+===================================================== */
+
+little.addEventListener(
+    "mouseenter",
+    moveLittle
+);
+
+
+/* =====================================================
+   MOBILE
+
+   Touch button
+   → button moves
+===================================================== */
+
+little.addEventListener(
+    "touchstart",
+    function(event){
+
+        event.preventDefault();
+
+        moveLittle();
+
+    },
+    {
+        passive:false
+    }
+);
+
+
+/* =====================================================
+   ALSO MOVE WHEN CLICKED
+
+   Backup for some browsers.
+===================================================== */
+
+little.addEventListener(
+    "click",
+    function(event){
+
+        event.preventDefault();
+
+        moveLittle();
+
+    }
+);
+
+
+/* =====================================================
+   BAHUT BUTTON
+===================================================== */
+
+aLot.addEventListener(
+    "click",
+    function(){
+
+        window.location.href =
+            "surprise.html";
+
+    }
+);
+
+
+/* =====================================================
+   RESIZE SAFETY
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    function(){
+
+        previousX = null;
+
+        previousY = null;
+
+
+        /*
+           Return button to a safe
+           starting position.
+        */
+
+        little.style.left =
+            "30px";
+
+
+        little.style.top =
+            "0px";
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

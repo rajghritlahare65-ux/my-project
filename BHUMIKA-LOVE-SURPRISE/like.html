@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,
+        initial-scale=1.0,
+        maximum-scale=1.0,
+        user-scalable=no"
+    >
+
+    <title>Do You Like Me? ❤️</title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+
+            width: 100%;
+            height: 100%;
+
+            margin: 0;
+
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+
+            min-height: 100vh;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 10%,
+                    #ffffff,
+                    transparent 25%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #ffd6e7 0%,
+                    #fff5fa 45%,
+                    #ffc8dc 100%
+                );
+
+        }
+
+
+        /* =====================================================
+           ANIMATED BACKGROUND
+        ===================================================== */
+
+        .bg {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #ffd6e7 0%,
+                    #fff5fa 45%,
+                    #ffc8dc 100%
+                );
+
+        }
+
+
+        /* =====================================================
+           MOVING GLOW
+        ===================================================== */
+
+        .glow {
+
+            position: absolute;
+
+            width: 420px;
+
+            height: 420px;
+
+            border-radius: 50%;
+
+            filter: blur(90px);
+
+            opacity: .50;
+
+        }
+
+
+        /* LEFT GLOW */
+
+        .glow.one {
+
+            background:
+
+                radial-gradient(
+                    circle,
+                    #ff5f98,
+                    #ff9fc1,
+                    transparent 70%
+                );
+
+            left: -180px;
+
+            top: -180px;
+
+            animation:
+
+                romanticGlow1
+                9s
+                ease-in-out
+                infinite
+                alternate;
+
+        }
+
+
+        /* RIGHT GLOW */
+
+        .glow.two {
+
+            background:
+
+                radial-gradient(
+                    circle,
+                    #ff8fb5,
+                    #ffd0df,
+                    transparent 70%
+                );
+
+            right: -180px;
+
+            bottom: -180px;
+
+            animation:
+
+                romanticGlow2
+                11s
+                ease-in-out
+                infinite
+                alternate;
+
+        }
+
+
+        /* =====================================================
+           LEFT GLOW ANIMATION
+        ===================================================== */
+
+        @keyframes romanticGlow1 {
+
+            0% {
+
+                transform:
+                    translate(
+                        0px,
+                        0px
+                    )
+                    scale(1);
+
+            }
+
+            30% {
+
+                transform:
+                    translate(
+                        100px,
+                        80px
+                    )
+                    scale(1.15);
+
+            }
+
+            60% {
+
+                transform:
+                    translate(
+                        170px,
+                        30px
+                    )
+                    scale(.95);
+
+            }
+
+            100% {
+
+                transform:
+                    translate(
+                        70px,
+                        170px
+                    )
+                    scale(1.2);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           RIGHT GLOW ANIMATION
+        ===================================================== */
+
+        @keyframes romanticGlow2 {
+
+            0% {
+
+                transform:
+                    translate(
+                        0px,
+                        0px
+                    )
+                    scale(1);
+
+            }
+
+            30% {
+
+                transform:
+                    translate(
+                        -100px,
+                        -70px
+                    )
+                    scale(1.15);
+
+            }
+
+            60% {
+
+                transform:
+                    translate(
+                        -170px,
+                        -20px
+                    )
+                    scale(.95);
+
+            }
+
+            100% {
+
+                transform:
+                    translate(
+                        -70px,
+                        -160px
+                    )
+                    scale(1.2);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           FLOATING HEARTS
+        ===================================================== */
+
+        .floating-hearts {
+
+            position: absolute;
+
+            inset: 0;
+
+            overflow: hidden;
+
+        }
+
+
+        .floating-hearts span {
+
+            position: absolute;
+
+            bottom: -60px;
+
+            font-size: 20px;
+
+            opacity: .35;
+
+            animation:
+
+                floatingHeart
+                linear
+                infinite;
+
+        }
+
+
+        /* =====================================================
+           HEART POSITIONS
+        ===================================================== */
+
+        .floating-hearts span:nth-child(1) {
+
+            left: 5%;
+
+            animation-duration: 10s;
+
+            animation-delay: 0s;
+
+        }
+
+
+        .floating-hearts span:nth-child(2) {
+
+            left: 14%;
+
+            animation-duration: 13s;
+
+            animation-delay: 2s;
+
+        }
+
+
+        .floating-hearts span:nth-child(3) {
+
+            left: 25%;
+
+            animation-duration: 11s;
+
+            animation-delay: 4s;
+
+        }
+
+
+        .floating-hearts span:nth-child(4) {
+
+            left: 37%;
+
+            animation-duration: 14s;
+
+            animation-delay: 1s;
+
+        }
+
+
+        .floating-hearts span:nth-child(5) {
+
+            left: 48%;
+
+            animation-duration: 12s;
+
+            animation-delay: 5s;
+
+        }
+
+
+        .floating-hearts span:nth-child(6) {
+
+            left: 59%;
+
+            animation-duration: 15s;
+
+            animation-delay: 3s;
+
+        }
+
+
+        .floating-hearts span:nth-child(7) {
+
+            left: 68%;
+
+            animation-duration: 11s;
+
+            animation-delay: 6s;
+
+        }
+
+
+        .floating-hearts span:nth-child(8) {
+
+            left: 76%;
+
+            animation-duration: 14s;
+
+            animation-delay: 2s;
+
+        }
+
+
+        .floating-hearts span:nth-child(9) {
+
+            left: 84%;
+
+            animation-duration: 12s;
+
+            animation-delay: 7s;
+
+        }
+
+
+        .floating-hearts span:nth-child(10) {
+
+            left: 91%;
+
+            animation-duration: 15s;
+
+            animation-delay: 1s;
+
+        }
+
+
+        .floating-hearts span:nth-child(11) {
+
+            left: 32%;
+
+            animation-duration: 13s;
+
+            animation-delay: 8s;
+
+        }
+
+
+        .floating-hearts span:nth-child(12) {
+
+            left: 63%;
+
+            animation-duration: 10s;
+
+            animation-delay: 4s;
+
+        }
+
+
+        /* =====================================================
+           HEART ANIMATION
+        ===================================================== */
+
+        @keyframes floatingHeart {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(.7);
+
+                opacity: 0;
+
+            }
+
+            10% {
+
+                opacity: .35;
+
+            }
+
+            40% {
+
+                transform:
+                    translateY(-35vh)
+                    translateX(25px)
+                    rotate(20deg)
+                    scale(1);
+
+            }
+
+            70% {
+
+                transform:
+                    translateY(-70vh)
+                    translateX(-25px)
+                    rotate(-15deg)
+                    scale(.9);
+
+            }
+
+            100% {
+
+                transform:
+                    translateY(-120vh)
+                    translateX(30px)
+                    rotate(30deg)
+                    scale(1.15);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           WHITE CARD
+        ===================================================== */
+
+        .card {
+
+            width:
+                min(
+                    650px,
+                    92vw
+                );
+
+            height:
+                min(
+                    650px,
+                    90vh
+                );
+
+            padding:
+                40px 30px;
+
+            position: relative;
+
+            z-index: 10;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            border-radius: 38px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .86
+                );
+
+            backdrop-filter:
+                blur(20px);
+
+            -webkit-backdrop-filter:
+                blur(20px);
+
+            box-shadow:
+
+                0 30px 90px
+                rgba(
+                    150,
+                    30,
+                    80,
+                    .20
+                );
+
+        }
+
+
+        /* =====================================================
+           TOP LABEL
+        ===================================================== */
+
+        .small-title {
+
+            color: #d32c68;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 4px;
+
+        }
+
+
+        /* =====================================================
+           MAIN HEART
+        ===================================================== */
+
+        .main-heart {
+
+            font-size: 60px;
+
+            margin: 10px 0;
+
+            animation:
+
+                beat
+                1.3s
+                ease-in-out
+                infinite;
+
+        }
+
+
+        @keyframes beat {
+
+            50% {
+
+                transform:
+                    scale(1.15);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           TITLE
+        ===================================================== */
+
+        h1 {
+
+            margin:
+                5px 0 12px;
+
+            color: #a91f56;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size:
+                clamp(
+                    40px,
+                    8vw,
+                    65px
+                );
+
+            line-height: 1.05;
+
+        }
+
+
+        /* =====================================================
+           SUBTITLE
+        ===================================================== */
+
+        .subtitle {
+
+            margin: 0;
+
+            color: #765563;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================================
+           MOVEMENT ZONE
+
+           IMPORTANT:
+
+           This is INSIDE the white card.
+
+           NO cannot escape it.
+        ===================================================== */
+
+        #movementZone {
+
+            position: absolute;
+
+            left: 25px;
+
+            right: 25px;
+
+            top: 250px;
+
+            bottom: 25px;
+
+        }
+
+
+        /* =====================================================
+           YES BUTTON
+
+           YES NEVER MOVES
+        ===================================================== */
+
+        #yes {
+
+            position: absolute;
+
+            left: 45%;
+
+            top: 50%;
+
+            transform:
+                translate(
+                    -100%,
+                    -50%
+                );
+
+            padding:
+                15px 30px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #ff4d82,
+                    #d92562
+                );
+
+            box-shadow:
+
+                0 10px 25px
+                rgba(
+                    217,
+                    37,
+                    98,
+                    .30
+                );
+
+            z-index: 20;
+
+        }
+
+
+        /* =====================================================
+           NO BUTTON
+
+           ONLY THIS MOVES
+        ===================================================== */
+
+        #no {
+
+            position: absolute;
+
+            left: 65%;
+
+            top: 50%;
+
+            transform:
+                translate(
+                    -50%,
+                    -50%
+                );
+
+            padding:
+                15px 30px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            color: #555;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            background: #eeeeee;
+
+            cursor: pointer;
+
+            z-index: 30;
+
+            touch-action: none;
+
+            user-select: none;
+
+            -webkit-user-select: none;
+
+
+            /*
+               SLOW + SMOOTH
+            */
+
+            transition:
+
+                left 1.6s
+                cubic-bezier(
+                    .22,
+                    .75,
+                    .25,
+                    1
+                ),
+
+                top 1.6s
+                cubic-bezier(
+                    .22,
+                    .75,
+                    .25,
+                    1
+                );
+
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        #message {
+
+            position: absolute;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 10px;
+
+            text-align: center;
+
+            color: #b52d63;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width:600px) {
+
+            .card {
+
+                width: 92vw;
+
+                height: 90vh;
+
+                padding:
+                    30px 18px;
+
+            }
+
+
+            #movementZone {
+
+                left: 18px;
+
+                right: 18px;
+
+                top: 245px;
+
+                bottom: 20px;
+
+            }
+
+
+            #yes,
+            #no {
+
+                padding:
+                    13px 22px;
+
+                font-size: 14px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         ANIMATED BACKGROUND
+    ================================================= -->
+
+    <div class="bg">
+
+        <div class="glow one"></div>
+
+        <div class="glow two"></div>
+
+
+        <div class="floating-hearts">
+
+            <span>♡</span>
+
+            <span>♥</span>
+
+            <span>♡</span>
+
+            <span>💕</span>
+
+            <span>♡</span>
+
+            <span>♥</span>
+
+            <span>♡</span>
+
+            <span>💗</span>
+
+            <span>♡</span>
+
+            <span>♥</span>
+
+            <span>♡</span>
+
+            <span>💕</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         WHITE CARD
+    ================================================= -->
+
+    <div class="card">
+
+
+        <div class="small-title">
+
+            A LITTLE QUESTION ❤️
+
+        </div>
+
+
+        <div class="main-heart">
+
+            💗
+
+        </div>
+
+
+        <h1>
+
+            Do you like me?
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Be honest...
+
+            <br>
+
+            Your answer might make
+            someone's whole day. 🥺❤️
+
+        </p>
+
+
+
+        <!-- =============================================
+             MOVEMENT AREA
+
+             Completely inside white card.
+        ============================================== -->
+
+        <div id="movementZone">
+
+
+            <!-- YES DOES NOT MOVE -->
+
+            <button id="yes">
+
+                YES ❤️
+
+            </button>
+
+
+            <!-- ONLY NO MOVES -->
+
+            <button id="no">
+
+                NO 😭
+
+            </button>
+
+
+            <div id="message">
+
+                Choose carefully... 👀
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <script>
+
+        /* =================================================
+           ELEMENTS
+        ================================================= */
+
+        const zone =
+            document.getElementById(
+                "movementZone"
+            );
+
+        const no =
+            document.getElementById(
+                "no"
+            );
+
+        const yes =
+            document.getElementById(
+                "yes"
+            );
+
+        const message =
+            document.getElementById(
+                "message"
+            );
+
+
+        /* =================================================
+           PREVIOUS POSITION
+        ================================================= */
+
+        let previousX = null;
+
+        let previousY = null;
+
+
+        /* =================================================
+           MOVE NO BUTTON
+        ================================================= */
+
+        function moveNo() {
+
+
+            /*
+             * Get movement zone dimensions.
+             *
+             * This zone is inside the
+             * white card.
+             */
+
+            const zoneWidth =
+                zone.clientWidth;
+
+            const zoneHeight =
+                zone.clientHeight;
+
+
+            /*
+             * Get actual NO button size.
+             */
+
+            const buttonWidth =
+                no.offsetWidth;
+
+            const buttonHeight =
+                no.offsetHeight;
+
+
+            /*
+             * Safe distance from
+             * card boundary.
+             */
+
+            const SAFE = 20;
+
+
+            /*
+             * Because NO uses:
+
+                 translate(-50%, -50%)
+
+             * left/top represent its CENTER.
+             */
+
+            const halfWidth =
+                buttonWidth / 2;
+
+            const halfHeight =
+                buttonHeight / 2;
+
+
+            /*
+             * Allowed X range.
+             */
+
+            const minX =
+                SAFE +
+                halfWidth;
+
+            const maxX =
+                zoneWidth -
+                SAFE -
+                halfWidth;
+
+
+            /*
+             * Allowed Y range.
+             */
+
+            const minY =
+                SAFE +
+                halfHeight;
+
+            const maxY =
+                zoneHeight -
+                SAFE -
+                halfHeight;
+
+
+            /*
+             * ---------------------------------------------
+             * GENERATE RANDOM FAR POSITION
+             * ---------------------------------------------
+             */
+
+            let x;
+
+            let y;
+
+            let distance;
+
+            let attempts = 0;
+
+
+            do {
+
+                x =
+                    minX +
+                    Math.random() *
+                    (
+                        maxX -
+                        minX
+                    );
+
+
+                y =
+                    minY +
+                    Math.random() *
+                    (
+                        maxY -
+                        minY
+                    );
+
+
+                /*
+                 * Distance from previous position.
+                 */
+
+                if (
+                    previousX !== null
+                ) {
+
+                    distance =
+                        Math.sqrt(
+
+                            Math.pow(
+                                x -
+                                previousX,
+                                2
+                            )
+
+                            +
+
+                            Math.pow(
+                                y -
+                                previousY,
+                                2
+                            )
+
+                        );
+
+                }
+
+                else {
+
+                    distance = 9999;
+
+                }
+
+
+                attempts++;
+
+
+            }
+
+            while (
+
+                distance < 130 &&
+
+                attempts < 100
+
+            );
+
+
+            /*
+             * ---------------------------------------------
+             * FINAL SAFETY LIMIT
+             * ---------------------------------------------
+             */
+
+            x =
+                Math.max(
+                    minX,
+                    Math.min(
+                        x,
+                        maxX
+                    )
+                );
+
+
+            y =
+                Math.max(
+                    minY,
+                    Math.min(
+                        y,
+                        maxY
+                    )
+                );
+
+
+            /*
+             * Save position.
+             */
+
+            previousX = x;
+
+            previousY = y;
+
+
+            /*
+             * Move NO.
+             */
+
+            no.style.left =
+                x + "px";
+
+            no.style.top =
+                y + "px";
+
+
+            /*
+             * Cute messages.
+             */
+
+            const messages = [
+
+                "Are you sure? 🥺❤️",
+
+                "Think again 💕",
+
+                "Catch me if you can 😭",
+
+                "Maybe YES? 👀",
+
+                "Nooo... 😂❤️",
+
+                "Try again 😌",
+
+                "You almost caught me!",
+
+                "I don't believe you 😭❤️"
+
+            ];
+
+
+            message.textContent =
+                messages[
+                    Math.floor(
+                        Math.random() *
+                        messages.length
+                    )
+                ];
+
+        }
+
+
+        /* =================================================
+           DESKTOP
+
+           Mouse touches NO
+        ================================================= */
+
+        no.addEventListener(
+            "mouseenter",
+            moveNo
+        );
+
+
+        /* =================================================
+           MOBILE
+
+           Finger touches NO
+        ================================================= */
+
+        no.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNo();
+
+            },
+            {
+                passive: false
+            }
+        );
+
+
+        /* =================================================
+           YES BUTTON
+        ================================================= */
+
+        yes.addEventListener(
+            "click",
+            function() {
+
+
+                /*
+                 * Small confirmation.
+                 */
+
+                yes.textContent =
+                    "YAYYY ❤️";
+
+
+                message.textContent =
+                    "I knew it... 🥺❤️";
+
+
+                /*
+                 * Go to memories page.
+                 */
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            "memories.html";
+
+                    },
+                    800
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           RESIZE SAFETY
+        ================================================= */
+
+        window.addEventListener(
+            "resize",
+            function() {
+
+
+                /*
+                 * If screen changes size,
+                 * make sure NO remains inside.
+                 */
+
+                const zoneWidth =
+                    zone.clientWidth;
+
+                const zoneHeight =
+                    zone.clientHeight;
+
+
+                const buttonWidth =
+                    no.offsetWidth;
+
+                const buttonHeight =
+                    no.offsetHeight;
+
+
+                const SAFE = 20;
+
+
+                const minX =
+                    SAFE +
+                    buttonWidth / 2;
+
+                const maxX =
+                    zoneWidth -
+                    SAFE -
+                    buttonWidth / 2;
+
+
+                const minY =
+                    SAFE +
+                    buttonHeight / 2;
+
+                const maxY =
+                    zoneHeight -
+                    SAFE -
+                    buttonHeight / 2;
+
+
+                let x =
+                    parseFloat(
+                        no.style.left
+                    );
+
+                let y =
+                    parseFloat(
+                        no.style.top
+                    );
+
+
+                /*
+                 * If NO has not moved yet,
+                 * nothing to fix.
+                 */
+
+                if (
+                    Number.isNaN(x) ||
+                    Number.isNaN(y)
+                ) {
+
+                    return;
+
+                }
+
+
+                /*
+                 * Force inside boundary.
+                 */
+
+                x =
+                    Math.max(
+                        minX,
+                        Math.min(
+                            x,
+                            maxX
+                        )
+                    );
+
+
+                y =
+                    Math.max(
+                        minY,
+                        Math.min(
+                            y,
+                            maxY
+                        )
+                    );
+
+
+                no.style.left =
+                    x + "px";
+
+
+                no.style.top =
+                    y + "px";
+
+
+                previousX = x;
+
+                previousY = y;
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
